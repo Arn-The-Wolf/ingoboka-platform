@@ -19,12 +19,7 @@ const nextConfig = {
         protocol: 'http',
         hostname: 'localhost',
       },
-      {
-        protocol: 'http',
-        hostname: '4.168.192.169',
-        port: '9000',
-        pathname: '/**',
-      },
+      { protocol: 'http', hostname: '51.20.128.107', pathname: '/**' },
       {
         protocol: 'https',
         hostname: 'images.unsplash.com',
