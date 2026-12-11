@@ -21,10 +21,7 @@ const nextConfig = {
         protocol: 'http',
         hostname: 'minio.example',
       },
-      {
-        protocol: 'http',
-        hostname: '4.168.192.169',
-      },
+      { protocol: 'http', hostname: '51.20.128.107' },
     ],
     formats: ['image/avif', 'image/webp'],
   },
@@ -109,7 +106,7 @@ const nextConfig = {
   // API Proxy - Rewrites HTTP backend calls to avoid mixed content errors on HTTPS.
   // Vercel upstream proxy limits apply (~60s Hobby). See `src/lib/api/timeouts.ts`.
   async rewrites() {
-    const apiProxyTarget = process.env.API_PROXY_TARGET || 'http://4.168.192.169:8085';
+    const apiProxyTarget = process.env.API_PROXY_TARGET || 'http://51.20.128.107';
     
     return [
       {
