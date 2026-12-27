@@ -122,7 +122,7 @@ export function mapPolicyStatus(status?: string): Policy['status'] {
 
 export function mapPolicy(raw: Record<string, unknown>): Policy {
   const premium = Number(raw.premiumAmount ?? 0);
-  const coverage = raw.coverageAmount != null ? Number(raw.coverageAmount) : premium;
+  const coverage = raw.coverageAmount != null ? Number(raw.coverageAmount) : 0;
   return {
     id: String(raw.id ?? ''),
     policyNumber: String(raw.policyNumber ?? ''),
@@ -132,8 +132,8 @@ export function mapPolicy(raw: Record<string, unknown>): Policy {
     coverageAmount: coverage,
     premiumAmount: premium,
     currency: String(raw.currency ?? 'RWF'),
-    validFrom: String(raw.startDate ?? raw.validFrom ?? new Date().toISOString()),
-    validTo: String(raw.endDate ?? raw.validTo ?? new Date().toISOString()),
+    validFrom: String(raw.startDate ?? raw.validFrom ?? ''),
+    validTo: String(raw.endDate ?? raw.validTo ?? ''),
     verificationToken: raw.qrVerificationToken
       ? String(raw.qrVerificationToken)
       : undefined,
@@ -141,8 +141,7 @@ export function mapPolicy(raw: Record<string, unknown>): Policy {
 }
 
 export function mapPolicyCard(raw: Record<string, unknown>): PolicyCard {
-  const premium = Number(raw.premium ?? raw.premiumAmount ?? 0);
-  const coverage = raw.coverageAmount != null ? Number(raw.coverageAmount) : premium;
+  const coverage = raw.coverageAmount != null ? Number(raw.coverageAmount) : 0;
   const qrToken = String(raw.qrToken ?? raw.qrVerificationToken ?? '');
   const verificationUrl = raw.verificationUrl ? String(raw.verificationUrl) : '';
   const appBase = process.env.NEXT_PUBLIC_APP_URL?.replace(/\/$/, '') ?? 'http://localhost:3000';
@@ -161,13 +160,17 @@ export function mapPolicyCard(raw: Record<string, unknown>): PolicyCard {
     currency: String(raw.currency ?? 'RWF'),
     validFrom: String(raw.startDate ?? raw.validFrom ?? ''),
     validTo: String(raw.endDate ?? raw.validTo ?? ''),
+    demo: raw.demo === true,
     qrPayload,
   };
 }
 
 export function mapPublicVerification(raw: Record<string, unknown>): PublicVerification {
   return {
-    valid: Boolean(raw.valid),
+    demo: raw.demo === true,
+    verifiedAt: raw.verifiedAt ? String(raw.verifiedAt) : undefined,
+    recordStatus: raw.status ? String(raw.status) : undefined,
+    valid: raw.valid === true && raw.demo !== true,
     policyNumber: raw.policyNumber ? String(raw.policyNumber) : undefined,
     productName: raw.productName ? String(raw.productName) : undefined,
     insurerName: raw.insurerName

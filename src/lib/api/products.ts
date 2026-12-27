@@ -1,3 +1,4 @@
+import type { Acceptance } from '@/components/application-consent';
 import { apiClient } from './client';
 import { unwrapPage } from './mappers';
 import { getWithFallback } from './integration-helpers';
@@ -9,6 +10,7 @@ export interface ProductSummary {
   category: string;
   description?: string;
   startingPremium?: number;
+  startingFrequency?: string;
   currency?: string;
   status?: string;
   code?: string;
@@ -78,6 +80,7 @@ export interface QuoteResponse {
 }
 
 export interface ApplicationResponse {
+  decisionReason?: string;
   id: string;
   applicationNumber: string;
   status: string;
@@ -110,6 +113,7 @@ function mapProduct(raw: Record<string, unknown>): ProductSummary {
     status: raw.status ? String(raw.status) : undefined,
     currency: 'RWF',
     heroImageUrl: raw.heroImageUrl ? String(raw.heroImageUrl) : undefined,
+    startingFrequency: raw.startingFrequency ? String(raw.startingFrequency) : undefined,
     startingPremium: raw.startingPremium != null ? Number(raw.startingPremium) : undefined,
   };
 }
@@ -136,6 +140,7 @@ function mapPlan(raw: Record<string, unknown>): ProductPlan {
 function mapApplication(raw: Record<string, unknown>): ApplicationResponse {
   return {
     id: String(raw.id ?? ''),
+    decisionReason: raw.decisionReason ? String(raw.decisionReason) : undefined,
     applicationNumber: String(raw.applicationReference ?? raw.applicationNumber ?? ''),
     status: String(raw.status ?? ''),
     premiumAmount: Number(raw.premiumAmount ?? 0),
@@ -196,7 +201,7 @@ function mapProductDetailPayload(data: Record<string, unknown>): ProductDetail {
       })
     : undefined;
   const defaultWaiting =
-    plans.find((p) => p.waitingPeriodDays != null)?.waitingPeriodDays ?? 30;
+    plans[0]?.waitingPeriodDays;
 
   return {
     ...summary,
@@ -358,8 +363,9 @@ export const enrollmentApi = {
     } satisfies QuoteResponse;
   },
 
-  async createApplication(productPlanId: string) {
+  async createApplication(productPlanId: string, acceptance: Acceptance) {
     const { data } = await apiClient.post<Record<string, unknown>>('/applications', {
+      acceptance,
       productPlanId,
     });
     return mapApplication(data);

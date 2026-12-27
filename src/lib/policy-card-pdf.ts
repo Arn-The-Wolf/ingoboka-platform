@@ -1,3 +1,4 @@
+import { demo } from '@/lib/mode';
 import { jsPDF } from 'jspdf';
 import QRCode from 'qrcode';
 import type { PolicyCard } from '@/types';
@@ -67,7 +68,7 @@ export async function downloadPolicyCardPdf(card: PolicyCard): Promise<void> {
   doc.text('Ingoboka', margin + (logo ? 22 : 0), 20);
   doc.setFont('helvetica', 'normal');
   doc.setFontSize(10);
-  doc.text('Digital Policy Identification Card', margin + (logo ? 22 : 0), 28);
+  doc.text(demo || card.demo ? 'DEMO POLICY - NOT VALID INSURANCE COVER' : 'Digital Policy Identification Card', margin + (logo ? 22 : 0), 28);
 
   doc.setFontSize(9);
   doc.text(`Generated ${formatDate(new Date().toISOString())}`, pageWidth - margin, 28, {
@@ -86,7 +87,7 @@ export async function downloadPolicyCardPdf(card: PolicyCard): Promise<void> {
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(11);
   doc.text('POLICY NUMBER', margin + 8, cardTop + 14);
-  doc.setFontSize(16);
+  doc.setFontSize(card.policyNumber.length > 25 ? 10 : 16);
   doc.text(card.policyNumber, margin + 8, cardTop + 22);
 
   doc.setFont('helvetica', 'normal');
@@ -107,13 +108,13 @@ export async function downloadPolicyCardPdf(card: PolicyCard): Promise<void> {
   doc.text('COVERAGE', col2X, cardTop + 50);
   doc.setFont('helvetica', 'normal');
   doc.setFontSize(11);
-  doc.text(formatCurrency(card.coverageAmount, card.currency), col2X, cardTop + 56);
+  doc.text(card.coverageAmount ? formatCurrency(card.coverageAmount, card.currency) : '-', col2X, cardTop + 56);
 
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(9);
   doc.text('VALID UNTIL', col2X, cardTop + 62);
   doc.setFont('helvetica', 'normal');
-  doc.text(formatDate(card.validTo), col2X, cardTop + 68);
+  doc.text(card.validTo ? formatDate(card.validTo) : '-', col2X, cardTop + 68);
 
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(9);
@@ -132,7 +133,7 @@ export async function downloadPolicyCardPdf(card: PolicyCard): Promise<void> {
   doc.setFontSize(9);
   doc.setTextColor(80, 80, 80);
   doc.text(
-    'Healthcare providers and partners can scan the QR code to confirm active coverage.',
+    demo || card.demo ? 'Scan to view a simulated status only. This card provides no cover.' : 'Scan the QR code to check the current policy record.',
     margin,
     qrTop + 7,
     { maxWidth: pageWidth - margin * 2 - 52 }

@@ -21,6 +21,9 @@ interface ProductCardProps {
 /** Product catalog card — matches product_catalog design. */
 export function ProductCard({ product, recommended, isNew, className }: ProductCardProps) {
   const t = useTranslations('citizen.productCard');
+  const s = useTranslations('safety');
+  const frequency = useTranslations('citizen.productDetail.frequencies');
+  const interval = product.startingFrequency?.toLowerCase();
   const heroSrc = getProductHeroImage(product);
 
   return (
@@ -61,10 +64,10 @@ export function ProductCard({ product, recommended, isNew, className }: ProductC
 
         <div className="mt-auto flex items-center justify-between border-t border-brand-border/30 pt-4">
           <div>
-            <p className="text-xs text-brand-outline">Starting from:</p>
+            <p className="text-xs text-brand-outline">{product.startingPremium == null ? s('unknown') : s('price')}</p>
             {product.startingPremium != null && (
               <p className="text-sm font-semibold text-brand-primary">
-                {formatCurrency(product.startingPremium)} / month
+                {formatCurrency(product.startingPremium)} {interval && (frequency.has(interval) ? frequency(interval) : interval)}
               </p>
             )}
           </div>

@@ -8,25 +8,25 @@ const INFO_ITEMS = [
     icon: Shield,
     title: 'Community-driven protection',
     description:
-      'Ingoboka connects citizens with trusted microinsurance partners across Rwanda — affordable cover for health, accident, funeral, and more.',
+      'Explore insurance products, review terms and track your applications.',
   },
   {
     icon: HeartHandshake,
     title: 'How claims work',
     description:
-      'Submit claims from the Claims tab with supporting documents. Most claims are reviewed within a few business days, with updates sent by SMS, email, and in-app notification.',
+      'Submit claims from the Claims tab with supporting documents. Open a claim to check its status and any requests for more information.',
   },
   {
     icon: Users,
     title: 'Family coverage',
     description:
-      'Add dependants under 18 from your profile to include family members in your plans. Complete the needs assessment for personalised product recommendations.',
+      'Check the plan terms for eligible family members and any limits before applying.',
   },
   {
     icon: Sparkles,
     title: 'Need help?',
     description:
-      'Browse products, track policies in your wallet, and reach our support team any time from platform settings contact details.',
+      'Browse products, track policies in your wallet, and use the complaints page to report a problem.',
   },
 ] as const;
 

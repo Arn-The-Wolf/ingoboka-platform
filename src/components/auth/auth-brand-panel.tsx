@@ -61,7 +61,7 @@ export function AuthBrandPanel() {
                   <p className="text-xs uppercase tracking-wide text-white/60">
                     {t('heroCardCoverageLabel')}
                   </p>
-                  <p className="text-xl font-bold xl:text-2xl">2,000,000 RWF</p>
+                  <p className="text-xl font-bold xl:text-2xl">RWF 500,000</p>
                 </div>
                 <div className="grid grid-cols-4 gap-1">
                   {Array.from({ length: 8 }).map((_, i) => (

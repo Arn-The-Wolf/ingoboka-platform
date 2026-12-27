@@ -3,7 +3,9 @@
 import { useState } from 'react';
 import { useForm, Controller } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { useTranslations } from 'next-intl';
+import { demo } from '@/lib/mode';
+import { Link } from '@/i18n/routing';
+import { useLocale, useTranslations } from 'next-intl';
 import { ArrowRight, ShieldCheck } from 'lucide-react';
 import { AuthHeader } from '@/components/layout/auth-header';
 import { Button } from '@/components/ui/button';
@@ -16,8 +18,12 @@ import type { ApiError } from '@/types';
 
 export default function ConsentPage() {
   const t = useTranslations('auth');
+  const s = useTranslations('safety');
+  const locale = useLocale();
+  const [privacy, setPrivacy] = useState(false);
+  const [ack, setAck] = useState(false);
   const consent = useConsent();
-  const [noticeLang, setNoticeLang] = useState<'en' | 'rw'>('en');
+  const [noticeLang, setNoticeLang] = useState<'en' | 'rw'>(locale === 'rw' ? 'rw' : 'en');
 
   const {
     control,
@@ -35,10 +41,14 @@ export default function ConsentPage() {
 
   const dataProcessing = watch('dataProcessing');
   const termsAccepted = watch('termsAccepted');
-  const canSubmit = dataProcessing === true && termsAccepted === true;
+  const canSubmit = privacy && (!demo || ack) && dataProcessing === true && termsAccepted === true;
 
   const onSubmit = (data: ConsentFormData) => {
+    if (!canSubmit) return;
     consent.mutate({
+      language: locale,
+      privacyAccepted: privacy,
+      demoAcknowledged: ack,
       dataProcessing: data.dataProcessing,
       termsAccepted: data.termsAccepted,
       marketing: data.marketing ?? false,
@@ -47,10 +57,8 @@ export default function ConsentPage() {
 
   const error = consent.error as ApiError | null;
 
-  const noticeEn =
-    'We collect your ID and phone number to provide insurance cover. We never sell your data. We share only with licensed medical partners when you make a claim.';
-  const noticeRw =
-    'Dukusanya indangamuntu yawe n\'inimero ya telefoni kugira ngo tuguhe ubwishingizi. Ntabwo tugurisha amakuru yawe. Tuyasangiza gusa abafatanyabikorwa mu buvuzi igihe uje kwivuza.';
+  const noticeEn = 'Account and contact information is used to manage your profile, applications and claims.';
+  const noticeRw = 'Amakuru ya konti n’ayo kukugeraho akoreshwa mu gucunga konti, ubusabe bw’ubwishingizi n’indishyi.';
 
   return (
     <div className="space-y-6">
@@ -64,7 +72,7 @@ export default function ConsentPage() {
         <div className="mb-4 flex items-center justify-between">
           <div className="flex items-center gap-2 text-brand-primary">
             <ShieldCheck className="h-5 w-5" />
-            <span className="text-sm font-semibold">Simple Notice</span>
+            <span className="text-sm font-semibold">{locale === 'rw' ? 'Amakuru yawe' : 'Your data'}</span>
           </div>
           <div className="flex gap-1 rounded-full bg-brand-surface-container p-1">
             <button
@@ -96,36 +104,16 @@ export default function ConsentPage() {
         <p className="text-sm leading-relaxed text-brand-primary-dark">
           {noticeLang === 'en' ? noticeEn : noticeRw}
         </p>
-        <p className="mt-2 text-xs italic text-brand-muted">
-          {noticeLang === 'en'
-            ? 'Note: Your data is protected by Law No. 058/2021 in Rwanda.'
-            : 'Icyitonderwa: Amakuru yawe arinzwe n\'itegeko No. 058/2021 mu Rwanda.'}
-        </p>
-      </div>
-
-      <details className="overflow-hidden rounded-xl border border-brand-border bg-brand-surface-container-low">
-        <summary className="flex cursor-pointer list-none items-center justify-between p-4 hover:bg-brand-surface-container">
-          <span className="text-sm font-semibold text-brand-primary">Read full policy</span>
-        </summary>
-        <div className="max-h-48 overflow-y-auto border-t border-brand-border bg-white p-4 text-sm text-brand-muted">
-          <p className="mb-3">
-            <strong>1. Data Collection:</strong> We collect personal identification, contact details,
-            and transaction history to facilitate microinsurance services under Rwanda Law No.
-            058/2021.
-          </p>
-          <p className="mb-3">
-            <strong>2. Use of Information:</strong> Your data is used to verify eligibility, process
-            premium payments, and settle claims through partner healthcare providers.
-          </p>
-          <p>
-            <strong>3. Your Rights:</strong> You may access, correct, or request deletion of your
-            personal data through Ingoboka Support.
-          </p>
+        <div className="flex gap-4 pt-3 text-sm text-brand-primary underline">
+          <Link target="_blank" href="/privacy">{locale === 'rw' ? 'Kurinda amakuru' : 'Privacy'}</Link>
+          <Link target="_blank" href="/terms">{locale === 'rw' ? 'Amabwiriza' : 'Terms'}</Link>
         </div>
-      </details>
+      </div>
 
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
         {error && <Alert variant="error">{error.message}</Alert>}
+        <Checkbox label={s('privacy')} checked={privacy} onChange={e => setPrivacy(e.target.checked)} />
+        {demo && <Checkbox label={s('demo')} checked={ack} onChange={e => setAck(e.target.checked)} />}
         <Controller
           name="dataProcessing"
           control={control}

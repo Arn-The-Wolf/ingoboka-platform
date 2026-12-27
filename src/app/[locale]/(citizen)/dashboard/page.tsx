@@ -1,5 +1,8 @@
 'use client';
 
+import { useMutation } from '@tanstack/react-query';
+import { apiClient } from '@/lib/api/client';
+import { demo } from '@/lib/mode';
 import { useTranslations } from 'next-intl';
 import { LoadingLink } from '@/components/navigation/loading-link';
 import { useAuthStore } from '@/store/auth-store';
@@ -38,6 +41,8 @@ function DashboardSkeleton() {
 
 export default function CitizenDashboardPage() {
   const t = useTranslations('citizen');
+  const s = useTranslations('safety');
+  const code = useMutation({ mutationFn: async () => (await apiClient.post<{code: string}>('/customers/ussd-code')).data.code });
   const tCommon = useTranslations('common');
   const user = useAuthStore((s) => s.user);
   const { data, isLoading, error, refetch } = usePolicies();
@@ -55,6 +60,9 @@ export default function CitizenDashboardPage() {
         subtitle={t('welcome', { name: user?.fullName?.split(' ')[0] ?? 'Citizen' })}
       />
       <PageContainer>
+        {demo && <button className="mb-3 text-sm text-brand-primary underline" disabled={code.isPending} onClick={() => code.mutate()}>
+          {s('ussd')} {code.data} {code.isError && '— ' + s('help')}
+        </button>}
         <section className="mb-8">
           <h2 className="text-3xl font-bold text-brand-primary-dark">{t('dashboard')}</h2>
           <p className="mt-1 text-brand-muted">

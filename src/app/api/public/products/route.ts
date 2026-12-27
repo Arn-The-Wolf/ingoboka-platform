@@ -4,6 +4,7 @@ const API_ROOT =
   process.env.API_PROXY_TARGET?.replace(/\/$/, '') ?? 'http://localhost:8085';
 
 async function fetchCatalogToken(): Promise<string | null> {
+  if (process.env.NEXT_PUBLIC_APP_MODE !== 'production') return null;
   const identifier = process.env.CATALOG_SERVICE_EMAIL?.trim();
   const password = process.env.CATALOG_SERVICE_PASSWORD?.trim();
   if (!identifier || !password) {

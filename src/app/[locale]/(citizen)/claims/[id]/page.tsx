@@ -1,5 +1,9 @@
 'use client';
 
+import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { claimApi } from '@/lib/api';
+import { demo } from '@/lib/mode';
+import { sampleReport } from '@/lib/demo-evidence';
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { useParams, useRouter } from 'next/navigation';
@@ -23,12 +27,18 @@ import { claimStatusLabel } from '@/lib/insurer-status';
 import type { ApiError } from '@/types';
 
 export default function CitizenClaimDetailPage() {
+  const s = useTranslations('safety');
   const t = useTranslations('citizen.claims');
   const tCommon = useTranslations('common');
   const router = useRouter();
   const params = useParams();
   const id = params.id as string;
   const { data: claim, isLoading, error, refetch } = useClaim(id);
+  const cache = useQueryClient();
+  const supplement = useMutation({
+    mutationFn: () => claimApi.uploadDocuments(id, [sampleReport()]),
+    onSuccess: () => cache.invalidateQueries(),
+  });
   const appealMutation = useClaimAppeal(id);
   const cancelMutation = useClaimCancel(id);
   const deleteMutation = useClaimDelete();
@@ -170,6 +180,9 @@ export default function CitizenClaimDetailPage() {
               <Alert variant="error">{(deleteMutation.error as ApiError).message}</Alert>
             )}
 
+            {demo && claim.status === 'INFO_REQUESTED' && <Button disabled={supplement.isPending} onClick={() => supplement.mutate()}>{s('sample')}</Button>}
+            {supplement.isError && <Alert variant="error">{s('error')}</Alert>}
+            {claim.status === 'APPROVED' && <Alert variant="default">{s('settlement')}</Alert>}
             {showDecisionReason && (
               <Card>
                 <CardHeader>

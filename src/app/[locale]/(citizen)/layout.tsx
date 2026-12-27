@@ -1,3 +1,4 @@
+import { DemoNotice } from '@/components/demo-notice';
 import { PortalGuard } from '@/components/auth/portal-guard';
 import { OnboardingGuard } from '@/components/auth/onboarding-guard';
 import { AnnouncementBanner } from '@/components/citizen/announcement-banner';
@@ -24,7 +25,7 @@ export default function CitizenLayout({ children }: { children: React.ReactNode 
         >
           <AnnouncementBanner />
           <UrgentNotificationBanner />
-          <div id="main-content" className="flex-1">{children}</div>
+          <div id="main-content" className="flex-1"><DemoNotice support />{children}</div>
         </DashboardContent>
         <BottomNav />
       </div>

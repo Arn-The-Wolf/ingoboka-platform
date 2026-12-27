@@ -2,6 +2,8 @@ import { apiClient } from './client';
 
 export interface PaymentResponse {
   id: string;
+  policyId: string;
+  completedAt?: string;
   paymentReference: string;
   providerReference?: string;
   status: string;
@@ -10,9 +12,11 @@ export interface PaymentResponse {
   instructions?: string;
 }
 
-function mapPayment(raw: Record<string, unknown>): PaymentResponse {
+export function mapPayment(raw: Record<string, unknown>): PaymentResponse {
   const ref = String(raw.providerReference ?? raw.paymentReference ?? raw.id ?? '');
   return {
+    policyId: String(raw.policyId ?? ''),
+    completedAt: raw.completedAt ? String(raw.completedAt) : undefined,
     id: String(raw.id ?? ''),
     paymentReference: ref,
     providerReference: ref,
@@ -27,6 +31,11 @@ export const paymentApi = {
   async initiate(payload: { policyId?: string; applicationId?: string }) {
     const { data } = await apiClient.post<Record<string, unknown>>('/payments/initiate', payload);
     return mapPayment(data);
+  },
+
+  async history(policyId: string) {
+    const { data } = await apiClient.get<{content: Record<string, unknown>[]}>(`/payments/policy/${policyId}`);
+    return data.content.map(mapPayment);
   },
 
   async getStatus(id: string) {
@@ -52,18 +61,19 @@ export const paymentApi = {
       if (['SUCCESS', 'COMPLETED', 'PAID', 'SUCCESSFUL'].includes(normalized)) {
         return status;
       }
-      if (['FAILED', 'CANCELLED', 'EXPIRED'].includes(normalized)) {
+      if (['FAILED', 'CANCELLED', 'EXPIRED', 'REFUNDED'].includes(normalized)) {
         throw new Error('Payment failed');
       }
       await new Promise((resolve) => setTimeout(resolve, intervalMs));
     }
-    throw new Error('Payment timed out — check your mobile money prompt or try again');
+    throw new Error('Awaiting confirmation. Check status before paying again.');
   },
 
-  async confirmSandboxPayment(providerReference: string) {
-    await apiClient.post('/payments/sandbox/callback', {
+  async confirmSandboxPayment(providerReference: string, status: 'SUCCESS' | 'FAILED' = 'SUCCESS') {
+    const { data } = await apiClient.post<Record<string, unknown>>('/payments/sandbox/callback', {
       providerReference,
-      status: 'SUCCESS',
+      status,
     });
+    return mapPayment(data);
   },
 };

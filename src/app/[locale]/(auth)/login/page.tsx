@@ -15,7 +15,7 @@ import { PasswordField, PhoneField, TextField } from '@/components/auth/fields';
 import { WelcomeOverlay, useWelcomeSequence } from '@/components/auth/welcome-overlay';
 import { getPostAuthPath, useLogin } from '@/hooks/use-auth';
 import { useAdminToast } from '@/components/admin/admin-toast';
-import { adminApi } from '@/lib/api/admin';
+import { apiClient } from '@/lib/api/client';
 import { normalizeCitizenPhone } from '@/lib/auth/phone';
 import { loginSchema, type LoginFormData } from '@/lib/validators';
 import { getApiErrorMessage, applyApiFieldErrors } from '@/lib/api/integration-helpers';
@@ -32,7 +32,7 @@ export default function LoginPage() {
 
   const { data: platformConfig } = useQuery({
     queryKey: ['platform', 'config'],
-    queryFn: () => adminApi.getPlatformSettings(),
+    queryFn: async () => (await apiClient.get<{supportEmail?: string; supportPhone?: string}>('/platform/config')).data,
     staleTime: 5 * 60_000,
   });
 
@@ -221,7 +221,7 @@ export default function LoginPage() {
             } else {
               setValue('phone', demo.identifier);
             }
-            setValue('password', demo.password);
+            setValue('password', '');
           }}
         />
       </div>

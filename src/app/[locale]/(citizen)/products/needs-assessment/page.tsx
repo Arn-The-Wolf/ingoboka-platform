@@ -107,6 +107,7 @@ function dependantSlotsForRange(range: string): number {
 type DependantDraft = { firstName: string; lastName: string; dateOfBirth: string };
 
 export default function NeedsAssessmentPage() {
+  const s = useTranslations('safety');
   const t = useTranslations('citizen.needsAssessment');
   const router = useRouter();
   const queryClient = useQueryClient();
@@ -264,6 +265,7 @@ export default function NeedsAssessmentPage() {
   return (
     <>
       <CitizenHeader title={t('title')} />
+      <p className="mx-auto max-w-xl px-4 py-2 text-sm">{s('advice')}</p>
       <PageContainer narrow className="flex h-[calc(100vh-4rem)] flex-col overflow-hidden pb-4">
         <Link href="/products" className="mb-3 text-sm font-medium text-brand-primary hover:underline">
           {t('backToProducts')}

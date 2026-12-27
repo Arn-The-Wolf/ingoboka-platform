@@ -1,3 +1,4 @@
+import type { Acceptance } from '@/components/application-consent';
 import { apiClient } from './client';
 import { unwrapPage } from './mappers';
 import type { ApplicationResponse } from './products';
@@ -90,8 +91,9 @@ export const agentPortalApi = {
     };
   },
 
-  async createAssistedApplication(citizenPhone: string, productPlanId: string) {
+  async createAssistedApplication(citizenPhone: string, productPlanId: string, acceptance: Acceptance) {
     const { data } = await apiClient.post<Record<string, unknown>>('/agent/applications', {
+      acceptance,
       citizenPhone,
       productPlanId,
     });

@@ -56,6 +56,9 @@ export interface OtpVerifyRequest {
 }
 
 export interface ConsentRequest {
+  language: string;
+  privacyAccepted: boolean;
+  demoAcknowledged: boolean;
   dataProcessing: boolean;
   marketing?: boolean;
   termsAccepted: boolean;
@@ -76,6 +79,7 @@ export interface Policy {
 }
 
 export interface PolicyCard {
+  demo?: boolean;
   policyId: string;
   policyNumber: string;
   holderName: string;
@@ -90,6 +94,9 @@ export interface PolicyCard {
 }
 
 export interface PublicVerification {
+  demo?: boolean;
+  recordStatus?: string;
+  verifiedAt?: string;
   valid: boolean;
   policyNumber?: string;
   productName?: string;

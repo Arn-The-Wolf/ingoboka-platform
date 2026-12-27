@@ -69,6 +69,7 @@
     "consentMarketing": "I agree to receive product updates by email",
     "consentTerms": "I accept the Terms of Service and Privacy Policy",
     "demoCredentialsTitle": "Demo accounts (tap to fill)",
+    "demoAgent": "Agent",
     "demoCitizen": "Citizen",
     "demoAdmin": "Platform admin",
     "demoInsurer": "Insurer",
@@ -166,16 +167,16 @@
     "verifiedSubtitle": "Taking you to your dashboard",
     "verifying": "Verifying your code…",
     "heroTagline": "Digital microinsurance",
-    "heroTitle": "Protection for every Rwandan",
-    "heroSubtitle": "Affordable cover, instant digital policies, and fast claims — right from your phone.",
+    "heroTitle": "Explore insurance in Rwanda",
+    "heroSubtitle": "Explore cover, review terms and track claims from your phone.",
     "valuePropCoverTitle": "Affordable cover",
     "valuePropCoverBody": "Plans that fit your budget, starting small.",
     "valuePropWalletTitle": "Digital policy wallet",
     "valuePropWalletBody": "Carry your cover and claims in your pocket.",
-    "valuePropFastTitle": "Fast claims",
-    "valuePropFastBody": "Report and track claims in minutes.",
+    "valuePropFastTitle": "Claim tracking",
+    "valuePropFastBody": "Report and track claims.",
     "heroFooter": "© Ingoboka — Digital microinsurance for Rwanda",
-    "heroCardStatus": "Active",
+    "heroCardStatus": "Demo policy",
     "heroCardHolder": "Policyholder",
     "heroCardCoverageLabel": "Coverage"
   },
@@ -327,27 +328,27 @@
       "badge": "Enroll",
       "backToProducts": "← Back to products",
       "choosePlan": "Choose your plan",
-      "continuePayment": "Continue to payment",
+      "continuePayment": "Submit application",
       "paymentSummary": "Payment summary",
       "productLabel": "Product",
       "planLabel": "Plan",
       "total": "Total",
       "mobileMoney": "Mobile Money",
       "cardSoon": "Card (soon)",
-      "paymentRef": "Complete the payment on your phone. Reference: {ref}",
+      "paymentRef": "Reference {ref}",
       "waitingConfirm": "Waiting for mobile money confirmation…",
       "sandboxSimulate": "Simulating sandbox payment for demo…",
       "confirming": "Confirming payment…",
-      "confirmPaid": "I have paid — confirm",
-      "completeTitle": "Enrollment complete!",
-      "completeSubtitle": "Redirecting to your policy wallet…",
+      "confirmPaid": "Simulate payment",
+      "completeTitle": "Simulated payment successful",
+      "completeSubtitle": "Check your policy status",
       "perPerson": "/ per person"
     },
     "productDetail": {
       "defaultCategory": "Insurance",
       "perPerson": "/ per person",
       "waitingPeriodTitle": "{days}-Day Waiting Period",
-      "waitingPeriodBody": "Cover starts after {days} days of active membership. Claims made before this period are not valid.",
+      "waitingPeriodBody": "Ask the insurer how the {days}-day waiting period applies.",
       "tabs": {
         "cover": "Cover",
         "exclusions": "Exclusions",
@@ -376,9 +377,9 @@
       },
       "quiz": {
         "q1": {
-          "question": "When does your full cover begin?",
-          "optA": "Immediately after payment",
-          "optB": "After the waiting period"
+          "question": "What should you check before relying on cover?",
+          "optA": "Payment alone",
+          "optB": "Activation and any waiting period"
         },
         "q2": {
           "question": "How do you file a claim?",
@@ -408,9 +409,9 @@
           "OTHER": "Other"
         },
         "dependents": {
+          "0": "Just me",
           "title": "How many people depend on you?",
           "subtitle": "This helps us recommend family or individual plans.",
-          "0": "Just me",
           "1-2": "1–2 people",
           "3-4": "3–4 people",
           "5+": "5 or more"
@@ -705,7 +706,7 @@
     "dateFrom": "From date",
     "dateTo": "To date",
     "applyFilters": "Apply filters",
-    "clearFilters": "Clear",
+    "clearFilters": "Clear filters",
     "auditShowing": "Showing {from} to {to} of {total} entries",
     "totalApplications": "Total applications",
     "trendPartners": "Partners on platform",
@@ -793,7 +794,6 @@
     "allStatuses": "All statuses",
     "allRoles": "All roles",
     "allProvinces": "All provinces",
-    "clearFilters": "Clear filters",
     "visualize": "Visualize",
     "hideChart": "Hide chart",
     "chartType": "Chart type",
@@ -863,9 +863,7 @@
     "backToProvinces": "Back to all provinces",
     "showing": "Showing {from}–{to} of {total}",
     "perPage": "Per page",
-    "page": "Page {page} of {total}",
-    "previous": "Previous",
-    "next": "Next"
+    "page": "Page {page} of {total}"
   },
   "agent": {
     "dashboard": "Agent portal",
@@ -917,12 +915,12 @@
   "verify": {
     "title": "Policy verification",
     "valid": "This policy is valid",
-    "invalid": "Policy not found or expired",
+    "invalid": "No active cover confirmed",
     "notFound": "Verification token not found. Check the QR code and try again.",
     "verifiedTitle": "Ingoboka verified",
-    "verifiedSubtitle": "This citizen has an active insurance policy.",
+    "verifiedSubtitle": "See the current record below.",
     "expiredTitle": "The policy has expired",
-    "expiredSubtitle": "Coverage is no longer active. The holder should renew or contact their insurer.",
+    "expiredSubtitle": "Check the status with the insurer.",
     "noPii": "No personal information is shown on this page",
     "productName": "Product",
     "insurerName": "Insurer",
@@ -946,7 +944,7 @@
     "onboardingSlide2Title": "Protect your family",
     "onboardingSlide2Body": "Affordable microinsurance designed for Rwanda's communities.",
     "onboardingSlide3Title": "Claims made easy",
-    "onboardingSlide3Body": "Submit and track claims from your phone in minutes.",
+    "onboardingSlide3Body": "Submit and track claims on your phone.",
     "nav": {
       "home": "Home",
       "features": "Features",
@@ -959,10 +957,10 @@
     },
     "hero": {
       "headline": "Microinsurance made simple for Rwanda",
-      "subheadline": "Affordable cover you can understand, buy on your phone, and claim in days — built for families and communities across Rwanda.",
-      "statAffordable": "From RWF 500/month",
-      "statClaims": "Claims in 48h",
-      "statDigital": "100% digital"
+      "subheadline": "Compare plans, apply online and track claims from your phone.",
+      "statAffordable": "Example • RWF 500/month",
+      "statClaims": "Track your claims",
+      "statDigital": "Digital policy cards"
     },
     "features": {
       "title": "Why Ingoboka",
@@ -976,12 +974,12 @@
         "body": "Add dependants and choose plans designed for Rwandan households and communities."
       },
       "mobileMoney": {
-        "title": "Pay with Mobile Money",
-        "body": "Pay premiums with MTN MoMo or Airtel Money — no bank account required."
+        "title": "Try a simulated payment",
+        "body": "Explore Mobile Money steps without moving any money."
       },
       "easyClaims": {
         "title": "Easy claims",
-        "body": "Submit claims from your phone, upload documents, and track status in real time."
+        "body": "Submit a claim, attach sample evidence and check its status."
       },
       "digitalWallet": {
         "title": "Digital policy wallet",
@@ -989,26 +987,26 @@
       },
       "localSupport": {
         "title": "Local support",
-        "body": "Get help in Kinyarwanda or English from our team and field agents across Rwanda."
+        "body": "See how an agent can help a customer complete an application."
       }
     },
     "howItWorks": {
       "title": "How it works",
-      "subtitle": "Get covered in four simple steps — most people finish in under 10 minutes.",
+      "subtitle": "From your application to your policy records",
       "stepLabel": "Step {step}",
       "step1Title": "Register",
       "step1Body": "Create your account with your phone number or email.",
       "step2Title": "Choose a plan",
       "step2Body": "Browse microinsurance products and pick the cover that fits your needs.",
-      "step3Title": "Pay premium",
-      "step3Body": "Pay monthly via Mobile Money — affordable premiums from RWF 500.",
-      "step4Title": "You're covered",
-      "step4Body": "Receive your digital policy card and file claims anytime from your wallet."
+      "step3Title": "Review payment",
+      "step3Body": "After approval, check the premium. Demo payments move no money.",
+      "step4Title": "Check policy status",
+      "step4Body": "Open your policy after approval and activation."
     },
     "products": {
-      "title": "Popular plans",
-      "subtitle": "Starter microinsurance products — enroll after creating your free account.",
-      "fromPrice": "From {price}/month",
+      "title": "Sample plans",
+      "subtitle": "Illustrative prices only. The insurer determines final premiums, benefits and eligibility.",
+      "fromPrice": "Example from {price}/month",
       "personalAccident": {
         "name": "Personal Accident Micro",
         "description": "Accidental death and disability cover for individuals — ideal for daily workers and self-employed.",
@@ -1016,7 +1014,7 @@
       },
       "familyHealth": {
         "name": "Family Health Guard",
-        "description": "Outpatient and hospital cash benefits for you and up to four dependants.",
+        "description": "Outpatient and hospital cash benefits for families. The insurer must confirm family size limits.",
         "price": "RWF 2,500"
       },
       "funeralCover": {
@@ -1025,11 +1023,11 @@
         "price": "RWF 1,000"
       },
       "enrollCta": "Get started",
-      "mostPopular": "Most popular"
+      "mostPopular": "Example"
     },
     "policyFlow": {
       "title": "Your policy journey",
-      "subtitle": "From sign-up to a paid claim — here is the flow behind every Ingoboka policy.",
+      "subtitle": "From registration to submitting a claim.",
       "stepLabel": "Step {step}",
       "steps": {
         "register": {
@@ -1041,12 +1039,12 @@
           "desc": "Pick a microinsurance plan that fits your needs and your budget."
         },
         "pay": {
-          "title": "Pay with MoMo",
-          "desc": "Pay your premium via Mobile Money — MTN MoMo sandbox in this demo."
+          "title": "Simulate payment",
+          "desc": "After approval, try Mobile Money without transferring funds."
         },
         "card": {
           "title": "Get your policy card",
-          "desc": "Receive a digital policy card with a QR code you can verify anywhere."
+          "desc": "View the demo card after activation."
         },
         "claim": {
           "title": "File a claim",
@@ -1055,44 +1053,45 @@
       }
     },
     "insurers": {
-      "title": "Licensed insurers we work with",
-      "subtitle": "Products are underwritten by licensed insurance companies operating in Rwanda.",
-      "disclaimer": "Company names and logos are the property of their respective owners and are shown for identification purposes only."
+      "title": "Built for Rwanda’s insurance ecosystem",
+      "subtitle": "Designed to connect citizens, licensed insurers and authorized agents.",
+      "disclaimer": "These features illustrate the proposed service. No endorsement is implied."
     },
     "partners": {
-      "title": "Trusted by partners across Rwanda",
-      "momo": "MTN MoMo",
-      "airtel": "Airtel Money",
-      "risa": "RISA aligned",
-      "insurers": "Licensed insurers"
+      "title": "Explore platform features",
+      "momo": "Mobile Money simulation",
+      "airtel": "Digital policy records",
+      "risa": "USSD simulator",
+      "insurers": "Insurer integration",
+      "help": "Assisted enrollment"
     },
     "testimonials": {
-      "title": "What our users say",
-      "subtitle": "Real stories from Rwandans using Ingoboka every day.",
-      "quote1": "I enrolled in under ten minutes on my phone. The policy is in plain Kinyarwanda — I finally understand what I'm paying for.",
-      "author1": "Marie U.",
-      "role1": "Small business owner, Kigali",
-      "quote2": "When my father needed hospital care, I submitted a claim from the app and tracked it daily. No long queues at an office.",
-      "author2": "Jean Paul N.",
-      "role2": "Citizen policyholder, Musanze",
-      "quote3": "As a field agent, I help families enroll in minutes. Mobile Money payment makes premiums affordable for everyone.",
-      "author3": "Grace M.",
-      "role3": "Ingoboka field agent, Huye"
+      "title": "How Ingoboka could help",
+      "subtitle": "Illustrative examples for individuals and families in Rwanda.",
+      "quote1": "A market vendor could compare accident cover and read the terms in Kinyarwanda on her phone.",
+      "author1": "Market vendor",
+      "role1": "Illustrative scenario",
+      "quote2": "A family could compare benefit limits and keep policy documents together.",
+      "author2": "Family protection",
+      "role2": "Illustrative scenario",
+      "quote3": "An agent could explain exclusions and help a customer apply with informed consent.",
+      "author3": "Assisted enrollment",
+      "role3": "Illustrative scenario"
     },
     "trust": {
-      "title": "Trust & compliance",
+      "title": "Consumer protection",
       "subtitle": "Your data and payments are handled with care.",
       "dataProtection": {
         "title": "Data protection",
-        "body": "We process personal data in line with Rwanda Law No. 058/2021 on personal data protection and privacy. You control your consent and can review our privacy policy at registration."
+        "body": "Read the privacy notice before sharing information. Use sample details only in the demo."
       },
       "licensedPartners": {
-        "title": "Licensed partner insurers",
-        "body": "Products are underwritten by licensed insurance partners in Rwanda, with clear policy terms you can read before you enroll."
+        "title": "The insurer’s role",
+        "body": "A licensed insurer would set the terms, assess applications and decide claims."
       },
       "securePayments": {
-        "title": "Secure payments",
-        "body": "Premiums are collected through trusted Mobile Money channels. Your policy wallet and verification QR codes work without exposing sensitive personal data publicly."
+        "title": "Payment status",
+        "body": "The demo simulates Mobile Money. Your policy wallet holds documents only."
       },
       "verifyPolicy": "Verify a policy via the QR code on your digital policy card."
     },
@@ -1102,23 +1101,23 @@
       "q1": "What is microinsurance?",
       "a1": "Microinsurance offers affordable, simple cover with low premiums and clear benefits — designed for people who may not have traditional insurance. Ingoboka brings these products to your phone.",
       "q2": "How do I pay?",
-      "a2": "After choosing a plan, pay your monthly premium with MTN MoMo or Airtel Money directly from the app. No bank account is required.",
+      "a2": "Use the Mobile Money simulation. No funds move. Never enter a payment PIN here.",
       "q3": "How do I claim?",
       "a3": "Open your policy in the app, tap New claim, describe what happened, and upload any required documents. You can track review status from your dashboard.",
       "q4": "Is my data safe?",
-      "a4": "Yes. We follow Rwanda's data protection law, use secure connections, and only collect what is needed to provide insurance services. You give explicit consent during registration.",
+      "a4": "Use sample data only in the demo. Review the privacy notice before continuing.",
       "q5": "Who can enroll?",
-      "a5": "Rwandan residents aged 18 and over can register. Some products allow adding dependants such as children or spouses. Agents can also help enroll clients in the field.",
+      "a5": "Eligibility depends on the insurer and product terms.",
       "q6": "Can I add family members?",
       "a6": "Yes. Many plans let you add dependants such as children and spouses. You manage dependants from your citizen dashboard after enrolling.",
       "q7": "What if I miss a premium payment?",
-      "a7": "We send reminders before your due date. If a payment is missed, your policy may enter a grace period. Check your policy terms or contact support for help catching up.",
+      "a7": "Check your policy terms. A missed premium may affect cover.",
       "q8": "How do I verify a policy?",
       "a8": "Each digital policy card includes a QR code. Anyone can scan it to confirm the policy is valid without seeing personal details."
     },
     "cta": {
-      "title": "Ready to get covered?",
-      "subtitle": "Create your free account and choose a plan in minutes.",
+      "title": "Ready to explore the plans?",
+      "subtitle": "Explore the application process.",
       "button": "Get Started"
     },
     "footer": {
@@ -1130,7 +1129,7 @@
       "careers": "Careers (coming soon)",
       "privacy": "Privacy Policy",
       "terms": "Terms of Service",
-      "lawMention": "Aligned with Rwanda Law No. 058/2021 on personal data protection.",
+      "lawMention": "Read how personal information is used.",
       "social": "Follow us",
       "login": "Log in",
       "register": "Register",
@@ -1151,11 +1150,11 @@
         },
         "howItWorks": {
           "title": "Get covered fast",
-          "body": "Register, pick a plan, pay via MoMo, and receive your digital policy card in minutes."
+          "body": "Compare plans and follow an application through review and activation."
         },
         "plans": {
           "title": "Affordable plans",
-          "body": "Personal accident, family health, and funeral cover starting from RWF 500 per month."
+          "body": "Illustrative prices only. The insurer determines final premiums, benefits and eligibility."
         }
       }
     },
@@ -1204,7 +1203,7 @@
       },
       "rwanda": {
         "title": "Built for Rwanda",
-        "body": "Ingoboka is designed around the realities of Rwandan life — Mobile Money payments, Kinyarwanda support, licensed local insurer partners, and products priced for everyday budgets."
+        "body": "Explore digital insurance in English or Kinyarwanda, including a Mobile Money simulation."
       },
       "values": {
         "title": "Our values",
@@ -1219,7 +1218,7 @@
         },
         "community": {
           "title": "Community",
-          "body": "We work with agents and partners across Rwanda to reach families where they are."
+          "body": "Assisted enrollment could help families understand their options."
         }
       }
     },
@@ -1229,7 +1228,7 @@
         "email": "Email address",
         "message": "Message",
         "submit": "Send message",
-        "success": "Thank you! Your message has been received. We'll get back to you soon."
+        "success": "Finish sending the message in your email app."
       },
       "office": {
         "title": "Office",
@@ -1244,7 +1243,7 @@
         "intro": {
           "title": "Introduction",
           "p1": "Ingoboka (\"we\", \"us\") operates a digital microinsurance platform in Rwanda. This Privacy Policy explains how we collect, use, store, and protect your personal data when you use our website and mobile services.",
-          "p2": "By using Ingoboka, you agree to the practices described in this policy. We encourage you to read it carefully and contact us if you have questions."
+          "p2": "Use sample data only. Read this notice before deciding whether to proceed."
         },
         "data": {
           "title": "Data we collect",
@@ -1253,21 +1252,21 @@
         },
         "law": {
           "title": "Legal basis — Law 058/2021",
-          "p1": "We process personal data in accordance with Rwanda Law No. 058/2021 relating to the protection of personal data and privacy. This includes obtaining your explicit consent where required, processing data only for specified purposes, and respecting your rights as a data subject.",
-          "p2": "Insurance-related data may also be processed to fulfil contractual obligations with licensed insurer partners who underwrite the products offered on our platform."
+          "p1": "Rwanda’s privacy law informs the design. Legal review is pending.",
+          "p2": "Insurer review may require sharing application and claim records. Hosting, messaging providers, transfers and retention periods need confirmation."
         },
         "rights": {
           "title": "Your rights",
           "p1": "Under applicable law, you have the right to access, correct, or delete your personal data, withdraw consent, object to certain processing, and request data portability where technically feasible.",
-          "p2": "To exercise these rights, contact us at hello@ingoboka.rw. We will respond within the timeframe required by law."
+          "p2": "Use Help and Complaints for access, correction or withdrawal requests."
         },
         "security": {
           "title": "Security",
-          "p1": "We use encryption, access controls, and secure infrastructure to protect your data. While no system is completely immune to risk, we continuously review our security practices."
+          "p1": "Access is controlled by role. Do not upload real identity, financial or medical records during testing."
         },
         "contact": {
           "title": "Contact",
-          "p1": "For privacy-related enquiries, email hello@ingoboka.rw or write to Ingoboka, Kigali, Rwanda."
+          "p1": "The operator and dedicated privacy contact remain to be confirmed."
         }
       }
     },
@@ -1280,7 +1279,7 @@
         },
         "services": {
           "title": "Our services",
-          "p1": "Ingoboka provides a digital platform to browse, enroll in, and manage microinsurance products offered by licensed insurance partners in Rwanda.",
+          "p1": "Ingoboka is a proposed technology platform. The prototype offers no insurance contract or real settlement.",
           "p2": "We are a technology platform — the insurance contract is between you and the underwriting insurer. Policy terms, coverage, exclusions, and claims decisions are governed by the insurer's policy documents."
         },
         "accounts": {
@@ -1290,11 +1289,11 @@
         },
         "payments": {
           "title": "Payments",
-          "p1": "Premiums are paid via approved Mobile Money channels. Failure to pay may result in lapse of cover according to your policy terms. All fees and pricing are shown before you confirm enrollment."
+          "p1": "Payments are simulated. The proposed model routes premiums directly to the insurer through an authorized provider."
         },
         "claims": {
           "title": "Claims",
-          "p1": "Claims submitted through Ingoboka are forwarded to the relevant insurer for assessment. We help you track status but do not make underwriting or claims decisions."
+          "p1": "An insurer would review claims. Approval and settlement are separate steps. Use Help and Complaints for platform problems."
         },
         "liability": {
           "title": "Limitation of liability",
@@ -1306,5 +1305,62 @@
         }
       }
     }
+  },
+  "safety": {
+    "banner": "Prototype demo • Sample products and premiums. No real cover or payments. Use fictional data only.",
+    "policy": "DEMO POLICY — NOT VALID INSURANCE COVER",
+    "payment": "Demo payment — No money will be deducted from your Mobile Money account.",
+    "approved": "Application approved automatically for demonstration purposes.",
+    "pending": "Awaiting confirmation. Check status before trying another payment.",
+    "failed": "Payment unsuccessful. Check the record or request help.",
+    "review": "Application submitted for review. No cover yet.",
+    "unknown": "Subject to insurer confirmation",
+    "terms": "I have reviewed and accept the selected product terms and exclusions.",
+    "share": "I authorize sharing necessary information with the insurer for this application.",
+    "demo": "I understand this is a simulation with no real insurance or payments.",
+    "privacy": "I have read the privacy notice.",
+    "help": "Help and Complaints",
+    "upload": "Use sample files only. Never upload real IDs, medical records, photos or financial information.",
+    "advice": "Suggestions reflect your answers. The insurer decides eligibility and cover. You can browse all products.",
+    "summary": "Cover requires approval, confirmed payment and activation. Ask the insurer to confirm eligibility, duration, renewal, missed payments, cancellation and evidence. File under Claims and appeal from the decision.",
+    "included": "Covered events",
+    "excluded": "Exclusions",
+    "waiting": "Waiting period in days",
+    "check": "Check status",
+    "ussd": "Get single-use USSD demo code",
+    "settlement": "Approved for review purposes. Settlement has not been confirmed.",
+    "sample": "Attach synthetic accident report",
+    "complaintNote": "For platform problems only. To appeal an insurer’s decision, open the claim. Do not include personal or medical details.",
+    "reference": "Policy, claim or payment reference (optional)",
+    "description": "Describe the problem",
+    "response": "Response or request for further review",
+    "save": "Submit",
+    "category": "Category",
+    "assigned": "Assigned to you",
+    "staff": "Responding assigns this complaint to you.",
+    "empty": "No complaints on this page.",
+    "ENROLLMENT": "Enrollment",
+    "POLICY": "Policy information",
+    "PAYMENT": "Payment discrepancy",
+    "DUPLICATE": "Duplicate payment",
+    "CLAIM_DELAY": "Claim delay",
+    "DECISION": "Decision dispute",
+    "AGENT": "Agent conduct",
+    "PRIVACY": "Privacy",
+    "TECHNICAL": "Technical issue",
+    "OTHER": "Other",
+    "OPEN": "Open",
+    "IN_REVIEW": "In review",
+    "AWAITING_CUSTOMER": "Waiting for customer",
+    "ESCALATED": "Further review",
+    "RESOLVED": "Resolved",
+    "CLOSED": "Closed",
+    "signIn": "Sign in",
+    "back": "Back",
+    "next": "Next",
+    "loading": "Loading…",
+    "error": "Unable to complete the request. Check the details and try again.",
+    "simulateFailure": "Simulate failure",
+    "price": "Illustrative premium from"
   }
 }

@@ -8,12 +8,14 @@ export function cn(...inputs: ClassValue[]) {
 export function formatCurrency(amount: number, currency = 'RWF'): string {
   return new Intl.NumberFormat('en-RW', {
     style: 'currency',
+    currencyDisplay: 'code',
     currency,
     maximumFractionDigits: 0,
   }).format(amount);
 }
 
 export function formatDate(date: string, locale = 'en-RW'): string {
+  if (!date || Number.isNaN(Date.parse(date))) return '—';
   return new Intl.DateTimeFormat(locale, {
     year: 'numeric',
     month: 'short',

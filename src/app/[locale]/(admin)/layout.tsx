@@ -1,3 +1,4 @@
+import { DemoNotice } from '@/components/demo-notice';
 import { PortalGuard } from '@/components/auth/portal-guard';
 import { OnboardingGuard } from '@/components/auth/onboarding-guard';
 import { AnnouncementBanner } from '@/components/citizen/announcement-banner';
@@ -15,7 +16,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
         <main className="min-w-0 flex-1 overflow-x-hidden overflow-y-auto">
           <AnnouncementBanner />
           {/* Top padding clears the floating mobile menu; PageContainer supplies page gutters. */}
-          <div className="pt-16 xl:pt-0">{children}</div>
+          <div className="pt-16 xl:pt-0"><DemoNotice support />{children}</div>
         </main>
       </StaffShell>
       </OnboardingGuard>

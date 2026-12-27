@@ -1,5 +1,8 @@
 'use client';
 
+import { demo } from '@/lib/mode';
+import { sampleReport } from '@/lib/demo-evidence';
+import { DemoNotice } from '@/components/demo-notice';
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { useRouter } from '@/i18n/routing';
@@ -33,6 +36,7 @@ const INCIDENT_TYPES = [
 
 export default function NewClaimPage() {
   const router = useRouter();
+  const s = useTranslations('safety');
   const t = useTranslations('citizen.claims');
   const tCommon = useTranslations('common');
   const toast = useAdminToast();
@@ -96,6 +100,7 @@ export default function NewClaimPage() {
     <>
       <CitizenHeader title={t('nav')} />
       <PageContainer narrow>
+        <DemoNotice upload />
         <Link href="/claims" className="text-sm font-medium text-brand-muted hover:text-brand-primary">
           ← {t('backToClaims')}
         </Link>
@@ -202,6 +207,7 @@ export default function NewClaimPage() {
                   />
                 </div>
                 <div className="space-y-2">
+                  {demo ? <Button type="button" onClick={() => setFiles([sampleReport()])}>{s('sample')}</Button> : <>
                   <Label htmlFor="documents">{t('uploadLabel')}</Label>
                   <Input
                     id="documents"
@@ -211,6 +217,7 @@ export default function NewClaimPage() {
                     onChange={handleFileChange}
                   />
                   <p className="text-xs text-brand-muted">{t('uploadHint')}</p>
+                  </>}
                   {files.length === 0 && (
                     <p className="text-xs text-amber-700">{t('proofRequired')}</p>
                   )}

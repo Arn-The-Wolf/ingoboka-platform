@@ -1,5 +1,6 @@
 'use client';
 
+import { demo } from '@/lib/mode';
 import { useTranslations } from 'next-intl';
 import { motion } from 'framer-motion';
 import Image from 'next/image';
@@ -27,11 +28,13 @@ export function PolicyVerificationView({
   const t = useTranslations('verify');
   const tCommon = useTranslations('common');
 
+  const s = useTranslations('safety');
+  const simulation = demo || data?.demo;
   const isExpired =
     data &&
     !data.valid &&
-    (data.status === 'EXPIRED' || data.status === 'CANCELLED');
-  const isActive = data?.valid === true;
+    data.recordStatus === 'EXPIRED';
+  const isActive = !simulation && data?.valid === true;
   const isNotFound = !!error && !data;
 
   return (
@@ -52,6 +55,13 @@ export function PolicyVerificationView({
       <main className="mx-auto w-full max-w-2xl flex-1 px-4 py-8 lg:px-8">
         <p className="mb-8 text-center text-sm text-brand-muted">{t('noPii')}</p>
 
+        {simulation && <Alert>{s('policy')}</Alert>}
+        {data && <div className="my-4 space-y-1 rounded-xl border bg-white p-4 text-sm">
+          <p className="break-all">{data.policyNumber} · {data.productName}</p>
+          <p>{data.insurerName} · {t('statusLabel')} · {data.recordStatus}</p>
+          <p>{data.validFrom || '—'} – {data.validTo || '—'}</p>
+          {data.verifiedAt && <time>{new Date(data.verifiedAt).toLocaleString()}</time>}
+        </div>}
         {isLoading && (
           <div className="flex justify-center py-16">
             <Spinner size="lg" />
@@ -183,7 +193,7 @@ export function PolicyVerificationView({
           </motion.div>
         )}
 
-        {data && !isActive && !isExpired && (
+        {data && !isActive && !isExpired && !simulation && (
           <Alert variant="warning" className="mb-6">
             {t('invalid')}
           </Alert>
