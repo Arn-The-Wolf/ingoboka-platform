@@ -1,3 +1,4 @@
+import { DemoNotice } from '@/components/demo-notice';
 import { ReactNode } from 'react';
 import { SiteHeader } from '@/components/marketing/site-header';
 import { SiteFooter } from '@/components/marketing/site-footer';
@@ -8,7 +9,7 @@ export default function MarketingLayout({ children }: { children: ReactNode }) {
     <div className="flex min-h-screen flex-col bg-brand-background">
       <SiteHeader />
       <main className="flex-1 flex flex-col">
-        <MarketingPageTransition>{children}</MarketingPageTransition>
+        <MarketingPageTransition><DemoNotice />{children}</MarketingPageTransition>
       </main>
       <SiteFooter />
     </div>

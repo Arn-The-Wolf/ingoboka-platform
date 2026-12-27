@@ -1,5 +1,7 @@
 'use client';
 
+import { PaymentRecovery } from '@/components/citizen/payment-recovery';
+import { demo } from '@/lib/mode';
 import { useTranslations } from 'next-intl';
 import { useParams } from 'next/navigation';
 import { ArrowLeft } from 'lucide-react';
@@ -48,6 +50,7 @@ export default function PolicyCardPage() {
           </Alert>
         )}
 
+        {demo && data?.demo && data.status === 'PENDING' && <PaymentRecovery policyId={id} />}
         {data && <PolicyCardDisplay card={data} />}
       </PageContainer>
     </>

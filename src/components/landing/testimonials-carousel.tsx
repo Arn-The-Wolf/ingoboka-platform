@@ -1,6 +1,6 @@
 'use client';
 
-import { Quote, UserCircle2 } from 'lucide-react';
+import { BookOpen, UserCircle2 } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { AnimatedSection } from '@/components/ui/animated-section';
 import { Carousel } from '@/components/ui/carousel';
@@ -61,8 +61,8 @@ function TestimonialCard({
 }) {
   return (
     <article className="interactive-card flex h-full flex-col rounded-2xl border border-brand-border/60 bg-white p-6 shadow-card">
-      <Quote className="mb-4 h-8 w-8 text-brand-accent" />
-      <p className="mb-6 flex-1 text-sm leading-relaxed text-brand-muted">&ldquo;{quote}&rdquo;</p>
+      <BookOpen className="mb-4 h-8 w-8 text-brand-accent" />
+      <p className="mb-6 flex-1 text-sm leading-relaxed text-brand-muted">{quote}</p>
       <div className="flex items-center gap-3">
         <span
           className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-brand-primary-light ring-2 ring-brand-primary/15"

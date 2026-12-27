@@ -2,19 +2,13 @@
 
 import { useTranslations } from 'next-intl';
 import { AnimatedSection } from '@/components/ui/animated-section';
-import { BrandLogo } from '@/components/ui/brand-logo';
-import { PARTNER_LOGOS } from '@/lib/brand-logos';
+import { capabilities } from './capabilities';
 
-const LABEL_BY_NAME: Record<string, 'partners.airtel' | 'partners.risa' | 'partners.insurers' | 'partners.momo'> = {
-  'Airtel Money': 'partners.airtel',
-  RISA: 'partners.risa',
-  'Licensed insurers': 'partners.insurers',
-  'MTN MoMo': 'partners.momo',
-};
+
 
 export function PartnersStrip() {
   const t = useTranslations('landing');
-  const items = [...PARTNER_LOGOS, ...PARTNER_LOGOS];
+  const items = [...capabilities, ...capabilities];
 
   return (
     <AnimatedSection>
@@ -27,21 +21,14 @@ export function PartnersStrip() {
           <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-gradient-to-l from-white to-transparent" />
           <div className="flex w-max animate-marquee items-center gap-12 px-6">
             {items.map((partner, index) => {
-              const labelKey = LABEL_BY_NAME[partner.name];
+              const labelKey = partner.label;
               return (
                 <div
-                  key={`${partner.name}-${index}`}
+                  key={`${partner.label}-${index}`}
                   className="flex shrink-0 flex-col items-center gap-2 transition-transform duration-300 hover:scale-105"
                 >
                   <div className="flex h-12 w-[140px] items-center justify-center rounded-xl bg-brand-surface-container/40 px-3 py-2">
-                    <BrandLogo
-                      name={partner.name}
-                      src={partner.src}
-                      fallbackSrc={partner.fallbackSrc}
-                      width={120}
-                      height={40}
-                      imgClassName="h-9 w-auto max-w-[120px]"
-                    />
+                    <partner.Icon className="h-6 w-6 text-brand-primary" />
                   </div>
                   <span className="text-xs font-medium text-brand-muted">{t(labelKey)}</span>
                 </div>

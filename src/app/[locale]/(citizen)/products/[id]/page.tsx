@@ -1,7 +1,8 @@
 'use client';
 
 import { useMemo, useState } from 'react';
-import { useParams, useRouter } from 'next/navigation';
+import { useParams } from 'next/navigation';
+import { useRouter } from '@/i18n/routing';
 import { useQuery } from '@tanstack/react-query';
 import { useTranslations } from 'next-intl';
 import {
@@ -49,6 +50,7 @@ function planForFrequency(plans: ProductPlan[], freq: 'daily' | 'weekly' | 'mont
 }
 
 export default function ProductDetailPage() {
+  const s = useTranslations('safety');
   const t = useTranslations('citizen.productDetail');
   const params = useParams<{ id: string }>();
   const router = useRouter();
@@ -88,16 +90,12 @@ export default function ProductDetailPage() {
   });
 
   const selectedPlan = product ? planForFrequency(product.plans ?? [], frequency) : undefined;
-  const coverItems = selectedPlan?.benefits?.length
-    ? selectedPlan.benefits
-    : product?.plans?.[0]?.benefits ?? [];
-  const exclusionItems = selectedPlan?.exclusions?.length
-    ? selectedPlan.exclusions
-    : product?.plans?.[0]?.exclusions ?? [];
+  const coverItems = selectedPlan?.benefits ?? [];
+  const exclusionItems = selectedPlan?.exclusions ?? [];
   const claimSteps = product?.claimSteps ?? [];
   const faqItems = product?.faq ?? [];
   const documents = product?.documents ?? [];
-  const waitingDays = selectedPlan?.waitingPeriodDays ?? product?.waitingPeriodDays ?? 30;
+  const waitingDays = selectedPlan?.waitingPeriodDays;
 
   const quizPassed = quiz.every((q) => {
     const selected = answers[q.id];
@@ -143,6 +141,7 @@ export default function ProductDetailPage() {
     <>
       <CitizenHeader title={product.name} />
       <PageContainer>
+      <p className="mb-4 text-sm text-brand-muted">{s('summary')}</p>
       <div className="grid gap-8 lg:grid-cols-[1fr_360px]">
       <div>
         <section className="relative mb-8 h-64 overflow-hidden rounded-2xl lg:h-80">
@@ -202,10 +201,10 @@ export default function ProductDetailPage() {
             <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-brand-secondary" />
             <div>
               <p className="text-sm font-semibold text-brand-primary-dark">
-                {t('waitingPeriodTitle', { days: waitingDays })}
+                {waitingDays == null ? s('unknown') : t('waitingPeriodTitle', { days: waitingDays })}
               </p>
               <p className="text-sm text-brand-muted">
-                {t('waitingPeriodBody', { days: waitingDays })}
+                {waitingDays == null ? s('unknown') : t('waitingPeriodBody', { days: waitingDays })}
               </p>
             </div>
           </div>
@@ -237,7 +236,7 @@ export default function ProductDetailPage() {
                   <p className="text-sm text-brand-muted">{product.termsSummary}</p>
                 )}
                 {coverItems.length === 0 ? (
-                  <p className="text-sm text-brand-muted">{t('coverEmpty')}</p>
+                  <p className="text-sm text-brand-muted">{s('unknown')}</p>
                 ) : (
                   coverItems.map((item, index) => {
                     const Icon = BENEFIT_ICONS[index % BENEFIT_ICONS.length];
@@ -264,7 +263,7 @@ export default function ProductDetailPage() {
             {activeTab === 'exclusions' && (
               <ul className="list-inside list-disc space-y-2 text-sm text-brand-muted">
                 {exclusionItems.length === 0 ? (
-                  <li>{t('exclusionsDefault')}</li>
+                  <li>{s('unknown')}</li>
                 ) : (
                   exclusionItems.map((item) => (
                     <li key={item.title}>
@@ -298,7 +297,7 @@ export default function ProductDetailPage() {
                   documents.map((doc) => (
                     <a
                       key={doc.id}
-                      href={doc.downloadUrl}
+                      href={doc.downloadUrl.includes('w3.org/WAI/WCAG21/Techniques/pdf/img/table-example.pdf') ? '/demo-accident.txt' : doc.downloadUrl}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="flex items-center justify-between rounded-lg border border-brand-border p-3 transition-colors hover:bg-brand-surface-container-low"

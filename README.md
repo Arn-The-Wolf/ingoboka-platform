@@ -42,15 +42,20 @@ Ingoboka is a B2B2C digital insurance platform designed for Rwanda, enabling:
 ```bash
 # 1. Install dependencies
 npm install
+```
 
-# 2. Set up environment variables
-cp .env.example .env.local
+Create or update `.env.local` in the project root for local development. Use an isolated demo API for simulations. Match the URL and port to your running backend.
 
-# 3. Configure API endpoint
-# Edit .env.local:
+```dotenv
+NEXT_PUBLIC_APP_MODE=demo
 NEXT_PUBLIC_API_BASE_URL=http://localhost:8080/api/v1
+NEXT_PUBLIC_APP_URL=http://localhost:3000
+NEXT_PUBLIC_ENABLE_PWA=false
+```
 
-# 4. Start development server
+Start the development server after saving the file.
+
+```bash
 npm run dev
 ```
 

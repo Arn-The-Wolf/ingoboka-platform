@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { ApplicationConsent, type Acceptance } from '@/components/application-consent';
 import { useTranslations } from 'next-intl';
 import { ClipboardList, Phone, Plus, Users, ArrowRight } from 'lucide-react';
 import { agentPortalApi, productApi } from '@/lib/api';
@@ -30,6 +31,7 @@ export default function AgentDashboardPage() {
   const t = useTranslations('agent');
   const tCommon = useTranslations('common');
   const queryClient = useQueryClient();
+  const [acceptance, setAcceptance] = useState<Acceptance | null>(null);
   const [citizenPhone, setCitizenPhone] = useState('');
   const [productPlanId, setProductPlanId] = useState('');
 
@@ -53,9 +55,10 @@ export default function AgentDashboardPage() {
   });
 
   const createMutation = useMutation({
-    mutationFn: () => agentPortalApi.createAssistedApplication(citizenPhone.trim(), productPlanId),
+    mutationFn: () => agentPortalApi.createAssistedApplication(citizenPhone.trim(), productPlanId, acceptance!),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['agent', 'applications'] });
+      setAcceptance(null);
       setCitizenPhone('');
       setProductPlanId('');
     },
@@ -76,7 +79,7 @@ export default function AgentDashboardPage() {
   );
 
   const canSubmit =
-    citizenPhone.trim().length >= 9 && productPlanId.length > 0 && !createMutation.isPending;
+    !!acceptance && citizenPhone.trim().length >= 9 && productPlanId.length > 0 && !createMutation.isPending;
 
   return (
     <PageContainer>
@@ -112,7 +115,7 @@ export default function AgentDashboardPage() {
               <Input
                 placeholder={t('phonePlaceholder')}
                 value={citizenPhone}
-                onChange={(e) => setCitizenPhone(e.target.value)}
+                onChange={(e) => { setAcceptance(null); setCitizenPhone(e.target.value); }}
                 inputMode="tel"
               />
             </div>
@@ -122,7 +125,7 @@ export default function AgentDashboardPage() {
                 id="product-plan"
                 className="flex h-10 w-full rounded-md border border-brand-border bg-white px-3 py-2 text-sm text-brand-primary-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary"
                 value={productPlanId}
-                onChange={(e) => setProductPlanId(e.target.value)}
+                onChange={(e) => { setAcceptance(null); setProductPlanId(e.target.value); }}
                 disabled={plansLoading}
               >
                 <option value="">
@@ -139,6 +142,7 @@ export default function AgentDashboardPage() {
               )}
             </div>
           </div>
+          {productPlanId && <ApplicationConsent assisted key={citizenPhone + productPlanId} onChange={setAcceptance} />}
           {createMutation.isSuccess && (
             <Alert variant="default" className="mt-4">
               {t('createSuccess')}

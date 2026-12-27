@@ -17,7 +17,7 @@ export function LocaleSwitcher({ className }: { className?: string }) {
 
     startTransition(() => {
       // Updates the URL prefix and NEXT_LOCALE cookie via next-intl middleware
-      router.replace(pathname, { locale: nextLocale });
+      router.replace(pathname + window.location.search + window.location.hash, { locale: nextLocale });
     });
   };
 

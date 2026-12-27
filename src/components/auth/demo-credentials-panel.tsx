@@ -1,33 +1,16 @@
 'use client';
 
+import { demo as isDemo } from '@/lib/mode';
 import { useTranslations } from 'next-intl';
 import { Shield, Building2, User } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
-const DEMO_PASSWORD = process.env.NEXT_PUBLIC_DEMO_PASSWORD ?? '';
 
 const DEMOS = [
-  {
-    roleKey: 'demoCitizen' as const,
-    icon: User,
-    loginMethod: 'phone' as const,
-    identifier: process.env.NEXT_PUBLIC_DEMO_CITIZEN_ID ?? '0780000001',
-    password: DEMO_PASSWORD,
-  },
-  {
-    roleKey: 'demoAdmin' as const,
-    icon: Shield,
-    loginMethod: 'email' as const,
-    identifier: process.env.NEXT_PUBLIC_DEMO_ADMIN_EMAIL ?? 'platform-admin@example.com',
-    password: DEMO_PASSWORD,
-  },
-  {
-    roleKey: 'demoInsurer' as const,
-    icon: Building2,
-    loginMethod: 'email' as const,
-    identifier: process.env.NEXT_PUBLIC_DEMO_INSURER_EMAIL ?? 'partner-admin@example.com',
-    password: DEMO_PASSWORD,
-  },
+  {roleKey: 'demoCitizen', icon: User, loginMethod: 'phone', identifier: '+250780000001'},
+  {roleKey: 'demoAdmin', icon: Shield, loginMethod: 'email', identifier: 'platform@demo.invalid'},
+  {roleKey: 'demoInsurer', icon: Building2, loginMethod: 'email', identifier: 'eric@demo.invalid'},
+  {roleKey: 'demoAgent', icon: User, loginMethod: 'email', identifier: 'agent@demo.invalid'},
 ] as const;
 
 interface DemoCredentialsPanelProps {
@@ -41,7 +24,7 @@ export function DemoCredentialsPanel({ onFill, className }: DemoCredentialsPanel
     process.env.NODE_ENV === 'development' ||
     process.env.NEXT_PUBLIC_SHOW_DEMO_CREDENTIALS === 'true';
 
-  if (!showDemo) return null;
+  if (!isDemo || !showDemo) return null;
 
   return (
     <div
@@ -53,7 +36,7 @@ export function DemoCredentialsPanel({ onFill, className }: DemoCredentialsPanel
       <p className="mb-3 text-xs font-semibold uppercase tracking-wide text-brand-primary">
         {t('demoCredentialsTitle')}
       </p>
-      <div className="grid gap-2 sm:grid-cols-3">
+      <div className="grid gap-2 sm:grid-cols-2">
         {DEMOS.map((demo) => {
           const Icon = demo.icon;
           return (

@@ -1,5 +1,6 @@
 'use client';
 
+import { demo } from '@/lib/mode';
 import { QrCode } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { Link } from '@/i18n/routing';
@@ -14,11 +15,13 @@ interface PolicyHeroCardProps {
 /** Active policy hero card — matches policy_wallet_dashboard design. */
 export function PolicyHeroCard({ policy }: PolicyHeroCardProps) {
   const t = useTranslations('citizen');
+  const s = useTranslations('safety');
   const tCommon = useTranslations('common');
 
   return (
     <section className="relative mb-6 overflow-hidden">
       <div className="relative z-10 rounded-xl bg-brand-primary p-6 text-white shadow-elevated">
+        {demo && <p className="mb-3 text-xs font-bold">{s('policy')}</p>}
         <div className="mb-6 flex items-start justify-between">
           <div>
             <span className="mb-1 block text-xs uppercase tracking-wider text-white/70">
@@ -34,7 +37,7 @@ export function PolicyHeroCard({ policy }: PolicyHeroCardProps) {
 
         <p className="mb-1 text-lg font-bold">{policy.productName}</p>
         <p className="mb-6 text-sm text-white/80">
-          {formatCurrency(policy.coverageAmount, policy.currency)} {t('coverage')}
+          {policy.coverageAmount ? formatCurrency(policy.coverageAmount, policy.currency) : s('unknown')} {t('coverage')}
         </p>
 
         <div className="mb-6 grid grid-cols-2 gap-4">

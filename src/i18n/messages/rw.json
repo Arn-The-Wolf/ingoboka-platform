@@ -19,7 +19,8 @@
     "submitted": "Yoherejwe",
     "underReview": "Irarebwa",
     "search": "Shakisha",
-    "allStatuses": "Imiterere yose"
+    "allStatuses": "Imiterere yose",
+    "edit": "Hindura"
   },
   "auth": {
     "login": "Injira",
@@ -68,6 +69,7 @@
     "consentMarketing": "Nemera kwakira amakuru ku bicuruzwa binyuze kuri imeyili",
     "consentTerms": "Nemera Amategeko n'Amabwiriza n'Politiki y'Ubuzima bwite",
     "demoCredentialsTitle": "Konti z'igerageza (kanda kuzuzuzamo)",
+    "demoAgent": "Uhagarariye umwishingizi",
     "demoCitizen": "Umunyagihugu",
     "demoAdmin": "Umuyobozi",
     "demoInsurer": "Ubwishingizi",
@@ -165,16 +167,16 @@
     "verifiedSubtitle": "Turakujyana ku rubuga rwawe",
     "verifying": "Turimo kwemeza kode yawe…",
     "heroTagline": "Ubwishingizi buciriritse bwa digitale",
-    "heroTitle": "Uburinzi kuri buri Munyarwanda",
-    "heroSubtitle": "Ubwishingizi buhendutse, amasezerano ako kanya, n'ishyurwa ryihuse — uhereye kuri telefoni yawe.",
+    "heroTitle": "Menya ubwishingizi mu Rwanda",
+    "heroSubtitle": "Reba ubwishingizi, soma ibisabwa kandi ukurikirane ubusabe bw’indishyi kuri telefoni.",
     "valuePropCoverTitle": "Ubwishingizi buhendutse",
     "valuePropCoverBody": "Gahunda zihuye n'ingengo yawe y'imari, uhereye ku giciro gito.",
     "valuePropWalletTitle": "Agasanduku ka digitale",
     "valuePropWalletBody": "Genza ubwishingizi n'ibyifuzo byawe mu mufuka wawe.",
-    "valuePropFastTitle": "Ishyurwa ryihuse",
-    "valuePropFastBody": "Tanga kandi ukurikirane ibyifuzo mu minota mike.",
+    "valuePropFastTitle": "Gukurikirana ubusabe",
+    "valuePropFastBody": "Saba indishyi kandi ukurikirane ubusabe bwawe.",
     "heroFooter": "© Ingoboka — Ubwishingizi buciriritse bwa digitale mu Rwanda",
-    "heroCardStatus": "Irakora",
+    "heroCardStatus": "Igerageza",
     "heroCardHolder": "Nyir'ubwishingizi",
     "heroCardCoverageLabel": "Ubwishingizi"
   },
@@ -273,7 +275,8 @@
       "kycBody": "Ohereza umwirondoro wawe kugira ngo abatanga ubwishingizi basabe ibyifuzo vuba.",
       "submitKyc": "Ohereza kwemeza",
       "kycSubmitted": "Kwemeza byoherejwe — tuzakumenyesha igihe byasuzumwe.",
-      "alreadyVerified": "Byamaze kwemezwa"
+      "alreadyVerified": "Byamaze kwemezwa",
+      "saveEmail": "Bika imeyili"
     },
     "dependants": "Abanyamuryango",
     "dependantsPage": {
@@ -325,27 +328,27 @@
       "badge": "Iyandikishe",
       "backToProducts": "← Subira ku bicuruzwa",
       "choosePlan": "Hitamo gahunda yawe",
-      "continuePayment": "Komeza ku kwishyura",
+      "continuePayment": "Ohereza ubusabe",
       "paymentSummary": "Incamake y'ubwishyu",
       "productLabel": "Igicuruzwa",
       "planLabel": "Gahunda",
       "total": "Igiteranyo",
       "mobileMoney": "Mobile Money",
       "cardSoon": "Ikarita (vuba)",
-      "paymentRef": "Uzuza ubwishyu kuri telefone yawe. Indango: {ref}",
+      "paymentRef": "Nomero {ref}",
       "waitingConfirm": "Tegereza kwemeza Mobile Money…",
       "sandboxSimulate": "Dusimula ubwishyu bwo kugerageza…",
       "confirming": "Kwemeza ubwishyu…",
-      "confirmPaid": "Naramaze kwishyura — emeza",
-      "completeTitle": "Kwiyandikisha byarangiye!",
-      "completeSubtitle": "Tugutwara ku wallet y'ubwishingizi…",
+      "confirmPaid": "Gerageza kwishyura",
+      "completeTitle": "Kugerageza kwishyura byakunze",
+      "completeSubtitle": "Reba uko ubwishingizi buhagaze",
       "perPerson": "/ ku muntu"
     },
     "productDetail": {
       "defaultCategory": "Ubwishingizi",
       "perPerson": "/ ku muntu",
       "waitingPeriodTitle": "Igihe cyo gutegereza iminsi {days}",
-      "waitingPeriodBody": "Ubwishingizi butangira nyuma y'iminsi {days} yo kuba umunyamuryango ukora. Ibyifuzo mbere y'iki gihe ntibyemewe.",
+      "waitingPeriodBody": "Baza umwishingizi uko iminsi {days} yo gutegereza ikurikizwa.",
       "tabs": {
         "cover": "Ubwishingizi",
         "exclusions": "Ibyatandukanyijwe",
@@ -374,9 +377,9 @@
       },
       "quiz": {
         "q1": {
-          "question": "Ubwishingizi buhagije butangira ryari?",
-          "optA": "Ako akoherereje kwishyura",
-          "optB": "Nyuma y'igihe cyo gutegereza"
+          "question": "Ni iki ugomba kugenzura mbere yo kwiringira ubwishingizi?",
+          "optA": "Kwishyura gusa",
+          "optB": "Itangira n’igihe cyo gutegereza"
         },
         "q2": {
           "question": "Wohereza icyifuzo gute?",
@@ -406,9 +409,9 @@
           "OTHER": "Ikindi"
         },
         "dependents": {
+          "0": "Njye njenyine",
           "title": "Bangaye bangahe biyungiyeho?",
           "subtitle": "Ibi bidufasha gushyiraho gahunda y'umuryango cyangwa y'umuntu.",
-          "0": "Njye njenyine",
           "1-2": "Abantu 1–2",
           "3-4": "Abantu 3–4",
           "5+": "Abantu 5 cyangwa benshi"
@@ -598,7 +601,13 @@
       "deactivateConfirm": "{name} ntazongera kubona portal. Konti ifunzwe gusa (ntizisibwe).",
       "deactivated": "Umukozi yafunzwe.",
       "updated": "Umukozi yavuguruwe."
-    }
+    },
+    "productUpdated": "Ubwishingizi bwahinduwe.",
+    "productUnpublished": "Ubwishingizi bwasubijwe mu mbanzirizamushinga.",
+    "productArchived": "Ubwishingizi bwashyizwe mu bubiko.",
+    "editProduct": "Hindura ubwishingizi",
+    "unpublish": "Kura ku rubuga",
+    "archiveProduct": "Shyira mu bubiko"
   },
   "admin": {
     "dashboard": "Ubuyobozi bwa platform",
@@ -697,7 +706,7 @@
     "dateFrom": "Kuva",
     "dateTo": "Kugeza",
     "applyFilters": "Koresha",
-    "clearFilters": "Siba",
+    "clearFilters": "Siba muyunguruzi",
     "auditShowing": "Werekwaho {from} kugeza {to} muri {total}",
     "totalApplications": "Ubusabe bwose",
     "trendPartners": "Abafatanyabikorwa kuri platform",
@@ -785,7 +794,6 @@
     "allStatuses": "Imiterere yose",
     "allRoles": "Inshingano zose",
     "allProvinces": "Intara zose",
-    "clearFilters": "Siba muyunguruzi",
     "visualize": "Erekana mu mbonerahamwe",
     "hideChart": "Hisha imbonerahamwe",
     "chartType": "Ubwoko bw'imbonerahamwe",
@@ -855,9 +863,7 @@
     "backToProvinces": "Subira ku ntara zose",
     "showing": "Hagaragara {from}–{to} kuri {total}",
     "perPage": "Kuri buri paji",
-    "page": "Paji {page} kuri {total}",
-    "previous": "Ibanza",
-    "next": "Ikurikira"
+    "page": "Paji {page} kuri {total}"
   },
   "agent": {
     "dashboard": "Ikibaho cy'umukozi",
@@ -909,12 +915,12 @@
   "verify": {
     "title": "Kwemeza ubwishingizi",
     "valid": "Ubu bwishingizi burakora",
-    "invalid": "Ubwishingizi ntibubonetse cyangwa bwarangiye",
+    "invalid": "Nta bwishingizi bukora bwemejwe",
     "notFound": "Kode yo kwemeza ntibonetse. Reba kode ya QR hanyuma ugerageze.",
     "verifiedTitle": "Byemejwe na Ingoboka",
-    "verifiedSubtitle": "Uyu muturage afite ubwishingizi bukora.",
+    "verifiedSubtitle": "Reba uko amasezerano ahagaze.",
     "expiredTitle": "Ubwishingizi bwarangiye",
-    "expiredSubtitle": "Ubwishingizi ntibukikora. Umukoresha agomba kongera cyangwa uvugane n'uwatanga ubwishingizi.",
+    "expiredSubtitle": "Baza umwishingizi uko amasezerano ahagaze.",
     "noPii": "Nta makuru y'umuntu ahagaragara kuri iyi paji",
     "productName": "Igicuruzwa",
     "insurerName": "Uwatanga ubwishingizi",
@@ -938,7 +944,7 @@
     "onboardingSlide2Title": "Kingira umuryango wawe",
     "onboardingSlide2Body": "Ubwishingizi buke bwateguwe ku miryango y'u Rwanda.",
     "onboardingSlide3Title": "Gusaba byoroshye",
-    "onboardingSlide3Body": "Ohereza kandi ukurikirane ibyifuzo byawe mu minota.",
+    "onboardingSlide3Body": "Saba indishyi kandi ukurikirane ubusabe kuri telefoni.",
     "nav": {
       "home": "Ahabanza",
       "features": "Ibiranga",
@@ -951,10 +957,10 @@
     },
     "hero": {
       "headline": "Ubwishingizi buke bworoshye ku Rwanda",
-      "subheadline": "Ubwishingizi buciriritse, bwumvikana, ugura kuri telefoni yawe kandi usaba mu minsi mike — bwateguwe ku miryango n'imiryango yose mu Rwanda.",
-      "statAffordable": "Guhera kuri FRW 500/ukwezi",
-      "statClaims": "Gusaba mu masaha 48",
-      "statDigital": "100% kuri digitale"
+      "subheadline": "Gereranya ubwishingizi, busabe kuri interineti kandi ukurikirane ubusabe bw’indishyi kuri telefoni.",
+      "statAffordable": "Urugero • 500 RWF ku kwezi",
+      "statClaims": "Kurikirana ubusabe bw’indishyi",
+      "statDigital": "Amakarita ku ikoranabuhanga"
     },
     "features": {
       "title": "Impamvu Ingoboka",
@@ -968,12 +974,12 @@
         "body": "Ongeraho abagize umuryango wawe kandi uhitemo gahunda zateguwe ku miryango y'u Rwanda."
       },
       "mobileMoney": {
-        "title": "Wishyura ukoresheje Mobile Money",
-        "body": "Wishyura umusanzu ukoresheje MTN MoMo cyangwa Airtel Money — nta konti ya banki ukeneye."
+        "title": "Igerageza rya Mobile Money",
+        "body": "Reba uko kwishyura bikora. Nta mafaranga akurwa kuri konti."
       },
       "easyClaims": {
         "title": "Gusaba byoroshye",
-        "body": "Ohereza ibyifuzo kuri telefoni yawe, shyiraho inyandiko, kandi ukurikirane imiterere mu gihe nyacyo."
+        "body": "Tanga ubusabe bw’indishyi, wongereho inyandiko kandi urebe aho bugeze."
       },
       "digitalWallet": {
         "title": "Igitabo cy'ubwishingizi cya digitale",
@@ -981,26 +987,26 @@
       },
       "localSupport": {
         "title": "Ubufasha bw'ahantu",
-        "body": "Bona ubufasha mu Kinyarwanda cyangwa Icyongereza uhereye ku ikipe yacu n'abakozi bo mu murima mu Rwanda."
+        "body": "Reba uko umukozi yafasha umukiriya kuzuza ubusabe."
       }
     },
     "howItWorks": {
       "title": "Uko bikora",
-      "subtitle": "Wishingirwa mu ntambwe enye zoroshye — abantu benshi barangiza mu minota icumi.",
+      "subtitle": "Kuva ku busabe kugeza ku nyandiko z’ubwishingizi",
       "stepLabel": "Intambwe {step}",
       "step1Title": "Iyandikishe",
       "step1Body": "Fungura konti yawe ukoresheje numero ya telefoni cyangwa imeyili.",
       "step2Title": "Hitamo gahunda",
       "step2Body": "Reba serivisi z'ubwishingizi buke uhitemo ubwishingizi buhuje n'ibyo ukeneye.",
-      "step3Title": "Wishyura umusanzu",
-      "step3Body": "Wishyura buri kwezi ukoresheje Mobile Money — umusanzu uciriritse uhera kuri FRW 500.",
-      "step4Title": "Wishingiwe",
-      "step4Body": "Akira ikarita yawe y'ubwishingizi ya digitale kandi usabe igihe cyose uhereye mu gitabo cyawe."
+      "step3Title": "Reba uko wishyura",
+      "step3Body": "Nyuma yo kwemerwa, reba ikiguzi. Mu igerageza nta mafaranga ava kuri konti.",
+      "step4Title": "Reba aho ubwishingizi bugeze",
+      "step4Body": "Reba amasezerano yawe nyuma yo kwemerwa no gutangira gukurikizwa."
     },
     "products": {
-      "title": "Gahunda zikunzwe",
-      "subtitle": "Serivisi z'ubwishingizi buke — iyandikishe nyuma yo gufungura konti yawe y'ubuntu.",
-      "fromPrice": "Guhera kuri {price}/ukwezi",
+      "title": "Ingero z’ubwishingizi",
+      "subtitle": "Ibiciro ni ingero. Umwishingizi ni we wemeza ikiguzi, inyungu n’abemerewe.",
+      "fromPrice": "Urugero guhera kuri {price} ku kwezi",
       "personalAccident": {
         "name": "Ubwishingizi buke bw'impanuka ku muntu",
         "description": "Ubwishingizi bw'urupfu n'ubumuga buvuka mu mpanuka ku muntu ku giti cye — bukwiriye abakora imirimo ya buri munsi n'abikorera.",
@@ -1008,7 +1014,7 @@
       },
       "familyHealth": {
         "name": "Ukurinda ubuzima bw'umuryango",
-        "description": "Inyungu zo mu bitaro n'amafaranga y'ubuvuzi ku muntu n'abagize umuryango batanu.",
+        "description": "Serivisi zo kwivuza utaryamye mu bitaro n’amafaranga yo gufasha uwabirayemo. Umwishingizi azemeza umubare w’abagize umuryango.",
         "price": "FRW 2,500"
       },
       "funeralCover": {
@@ -1017,11 +1023,11 @@
         "price": "FRW 1,000"
       },
       "enrollCta": "Tangira",
-      "mostPopular": "Ikunzwe cyane"
+      "mostPopular": "Urugero"
     },
     "policyFlow": {
       "title": "Urugendo rw'ubwishingizi bwawe",
-      "subtitle": "Kuva ku kwiyandikisha kugeza ku kwishyurwa kw'indishyi — dore uko buri bwishingizi bwa Ingoboka bukorwa.",
+      "subtitle": "Kuva ku kwiyandikisha kugeza ku gusaba indishyi.",
       "stepLabel": "Intambwe {step}",
       "steps": {
         "register": {
@@ -1033,12 +1039,12 @@
           "desc": "Hitamo gahunda y'ubwishingizi buke ihuje n'ibyo ukeneye n'ingengo y'imari yawe."
         },
         "pay": {
-          "title": "Wishyure na MoMo",
-          "desc": "Wishyura umusanzu ukoresheje Mobile Money — MTN MoMo sandbox muri iri gerageza."
+          "title": "Gerageza kwishyura",
+          "desc": "Nyuma yo kwemerwa, gerageza kwishyura nta mafaranga wohereje."
         },
         "card": {
           "title": "Bona ikarita yawe",
-          "desc": "Akira ikarita y'ubwishingizi ya digitale ifite kode ya QR ushobora kwemeza aho ari ho hose."
+          "desc": "Nyuma yo gutangira gukurikizwa, reba ikarita y’igerageza."
         },
         "claim": {
           "title": "Saba indishyi",
@@ -1047,44 +1053,45 @@
       }
     },
     "insurers": {
-      "title": "Abishingizi bemewe dukorana",
-      "subtitle": "Serivisi zishingirwa n'amasosiyete y'ubwishingizi yemewe akorera mu Rwanda.",
-      "disclaimer": "Amazina n'ibirango by'amasosiyete ni umutungo wa ba nyirabyo, byerekanwa hagamijwe kumenyekanisha gusa."
+      "title": "Ikoranabuhanga rigenewe ubwishingizi mu Rwanda",
+      "subtitle": "Rigamije guhuza abaturage, abishingizi n’abahagarariye abishingizi babifitiye uruhushya.",
+      "disclaimer": "Ubu ni uburyo serivisi iteganywa gukora. Nta rwego ruvugwa ko rwayemeje."
     },
     "partners": {
-      "title": "Twizewe n'abafatanyabikorwa mu Rwanda",
-      "momo": "MTN MoMo",
-      "airtel": "Airtel Money",
-      "risa": "Bihuje na RISA",
-      "insurers": "Abafatanyabikorwa bemewe"
+      "title": "Menya serivisi",
+      "momo": "Igerageza ryo kwishyura",
+      "airtel": "Inyandiko z’ubwishingizi",
+      "risa": "Igerageza rya USSD",
+      "insurers": "Guhuza abishingizi",
+      "help": "Gufashwa kwiyandikisha"
     },
     "testimonials": {
-      "title": "Abakoresha bavuga iki",
-      "subtitle": "Inkuru z'ukuri z'abanyarwanda bakoresha Ingoboka buri munsi.",
-      "quote1": "Niyandikishije mu minota icumi kuri telefoni yanjye. Amasezerano ari mu Kinyarwanda gusa — none ndumva neza icyo nishyura.",
-      "author1": "Marie U.",
-      "role1": "Umucuruzi muto, Kigali",
-      "quote2": "Igihe papa yanjye yakeneye ubuvuzi, natanze icyifuzo mu app kandi nakurikiranye buri munsi. Nta murongo muremure ku biro.",
-      "author2": "Jean Paul N.",
-      "role2": "Umunyagihugu ufite ubwishingizi, Musanze",
-      "quote3": "Nk'umukozi wo mu murima, mfasha imiryango kwiyandikisha mu minota. Kwishyura ukoresheje Mobile Money bituma umusanzu uba uciriritse kuri bose.",
-      "author3": "Grace M.",
-      "role3": "Umukozi wo mu murima wa Ingoboka, Huye"
+      "title": "Uko Ingoboka yafasha",
+      "subtitle": "Ingero z’uko abantu n’imiryango mu Rwanda bakoresha Ingoboka.",
+      "quote1": "Umucuruzi wo mu isoko ashobora kugereranya ubwishingizi bw’impanuka no gusoma amasezerano mu Kinyarwanda kuri telefoni.",
+      "author1": "Umucuruzi wo mu isoko",
+      "role1": "Urugero",
+      "quote2": "Umuryango ushobora kugereranya imipaka y’indishyi no kubika inyandiko hamwe.",
+      "author2": "Kurinda umuryango",
+      "role2": "Urugero",
+      "quote3": "Uhagarariye umwishingizi ashobora gusobanura ibitishyurwa no gufasha umukiriya kubisaba amaze kubyumva no kubyemera.",
+      "author3": "Gufashwa kwiyandikisha",
+      "role3": "Urugero"
     },
     "trust": {
-      "title": "Kwizera n'ubunyangamugayo",
+      "title": "Kurengera umuguzi",
       "subtitle": "Amakuru yawe n'ubwishyu byitabwaho neza.",
       "dataProtection": {
         "title": "Kurinda amakuru",
-        "body": "Dukoresha amakuru y'umuntu mu buryo buhuje n'itegeko ry'u Rwanda N° 058/2021 ryo kurinda amakuru y'umuntu n'ubuzima bwite. Wigenzura uburenganzira bwawe kandi usome politiki y'ubuzima bwite igihe wiyandikisha."
+        "body": "Soma uko amakuru arindwa mbere yo kuyatanga. Mu igerageza koresha amakuru y’urugero gusa."
       },
       "licensedPartners": {
-        "title": "Abafatanyabikorwa b'ubwishingizi bemewe",
-        "body": "Serivisi zemezwa n'abafatanyabikorwa b'ubwishingizi bemewe mu Rwanda, hamwe n'amasezerano asobanutse ushobora gusoma mbere yo kwiyandikisha."
+        "title": "Uruhare rw’umwishingizi",
+        "body": "Umwishingizi ubifitiye uruhushya ni we wagena ibisabwa, agasuzuma ubusabe n’indishyi."
       },
       "securePayments": {
-        "title": "Kwishyura byizewe",
-        "body": "Umusanzu ukusanywa binyuze mu nzira z'izi Mobile Money. Igitabo cyawe cy'ubwishingizi n'amakode ya QR yo kwemeza akora hatagaragazwa amakuru yihariye y'umuntu."
+        "title": "Aho ubwishyu bugeze",
+        "body": "Mu igerageza kwishyura kuri telefoni ni urugero. Ububiko bw’amasezerano bubika inyandiko gusa."
       },
       "verifyPolicy": "Emeza ubwishingizi ukoresheje kode ya QR ku ikarita yawe y'ubwishingizi ya digitale."
     },
@@ -1094,23 +1101,23 @@
       "q1": "Ubwishingizi buke ni iki?",
       "a1": "Ubwishingizi buke butanga ubwishingizi buciriritse, busobanutse bufite umusanzu muto n'inyungu zisobanutse — bwateguwe ku bantu bafite ubwishingizi busanzwe. Ingoboka izana ibi bicuruzwa kuri telefoni yawe.",
       "q2": "Nishyura gute?",
-      "a2": "Nyuma yo guhitamo gahunda, wishyura umusanzu w'ukwezi ukoresheje MTN MoMo cyangwa Airtel Money mu buryo butaziguye. Nta konti ya banki ukeneye.",
+      "a2": "Koresha igerageza ryo kwishyura kuri telefoni. Nta mafaranga yoherezwa. Ntukandike PIN hano.",
       "q3": "Nasaba gute?",
       "a3": "Fungura ubwishingizi bwawe mu app, kanda Gusaba gishya, sobanura ibyabaye, kandi shyiraho inyandiko zisabwa. Urashobora gukurikirana imiterere yo gusuzuma uhereye ku kibaho cyawe.",
       "q4": "Amakuru yanjye aratekanye?",
-      "a4": "Yego. Dukurikiza amategeko yo kurinda amakuru mu Rwanda, dukoresha imiyoboro yizewe, kandi dukusanya gusa ibyo dukeneye mu gutanga serivisi z'ubwishingizi. Uha uburenganzira mu buryo butaziguye igihe wiyandikisha.",
+      "a4": "Mu igerageza koresha amakuru y’urugero gusa. Soma uko amakuru arindwa.",
       "q5": "Ni nde ushobora kwiyandikisha?",
-      "a5": "Abatuye mu Rwanda bafite imyaka 18 n'irindi bashobora kwiyandikisha. Serivisi zimwe zemera kongeramo abagize umuryango nka bana cyangwa abashakanye. Abakozi nabo bashobora gufasha abakiriya kwiyandikisha mu murima.",
+      "a5": "Kwemererwa biterwa n’ibisabwa n’umwishingizi.",
       "q6": "Nshobora kongeramo abagize umuryango?",
       "a6": "Yego. Gahunda nyinshi zemerera kongeramo abagize umuryango nka bana n'abashakanye. Ubuyobozi bw'abagize umuryango bukorerwa ku kibaho cyawe cy'umunyagihugu nyuma yo kwiyandikisha.",
       "q7": "Niba ntishyuye umusanzu w'ukwezi?",
-      "a7": "Turakumenyesha mbere y'itariki yo kwishyura. Niba wishyuye utishyuye, ubwishingizi bwawe bushobora kwinjira mu gihe cy'ubuntu. Reba amasezerano y'ubwishingizi bwawe cyangwa twandikire ubufasha.",
+      "a7": "Soma amasezerano. Kudatanga ikiguzi ku gihe bishobora kugira ingaruka ku bwishingizi.",
       "q8": "Nemeza gute ubwishingizi?",
       "a8": "Buri ikarita y'ubwishingizi ya digitale ifite kode ya QR. Uwo ari we wese arashobora kuyisikana kugira ngo yemeze ko ubwishingizi burimo akora hatagaragazwa amakuru y'umuntu."
     },
     "cta": {
-      "title": "Witeguye kwishingirwa?",
-      "subtitle": "Fungura konti yawe y'ubuntu kandi uhitemo gahunda mu minota mike.",
+      "title": "Urashaka kureba gahunda?",
+      "subtitle": "Menya uko wasaba ubwishingizi.",
       "button": "Tangira"
     },
     "footer": {
@@ -1122,7 +1129,7 @@
       "careers": "Akazi (bizaza vuba)",
       "privacy": "Politiki y'ubuzima bwite",
       "terms": "Amasezerano ya serivisi",
-      "lawMention": "Bihuje n'itegeko ry'u Rwanda N° 058/2021 ryo kurinda amakuru y'umuntu.",
+      "lawMention": "Soma uko amakuru yawe akoreshwa.",
       "social": "Dukurikire",
       "login": "Injira",
       "register": "Iyandikishe",
@@ -1143,11 +1150,11 @@
         },
         "howItWorks": {
           "title": "Wishingirwa vuba",
-          "body": "Iyandikishe, hitamo gahunda, wishyure ukoresheje MoMo, kandi wakire ikarita yawe y'ubwishingizi ya digitale mu minota."
+          "body": "Gereranya ubwishingizi ukurikirane ubusabe kugeza ku itangira ry’amasezerano."
         },
         "plans": {
           "title": "Gahunda ziciriritse",
-          "body": "Ubwishingizi bw'impanuka ku muntu, ubuzima bw'umuryango, n'imisanzu uhereye kuri FRW 500 ku kwezi."
+          "body": "Ibiciro ni ingero. Umwishingizi ni we wemeza ikiguzi, inyungu n’abemerewe."
         }
       }
     },
@@ -1196,7 +1203,7 @@
       },
       "rwanda": {
         "title": "Byateguwe ku Rwanda",
-        "body": "Ingoboka yateguwe hashingiwe ku buzima bw'u Rwanda — kwishyura ukoresheje Mobile Money, ubufasha mu Kinyarwanda, abafatanyabikorwa b'ubwishingizi bemewe, n'ibicuruzwa byiciriritse ku bajyejwe n'ubuzima bwa buri munsi."
+        "body": "Menya ubwishingizi mu Cyongereza cyangwa Ikinyarwanda, unagerageze kwishyura kuri telefoni."
       },
       "values": {
         "title": "Indangagaciro zacu",
@@ -1211,7 +1218,7 @@
         },
         "community": {
           "title": "Umuryango",
-          "body": "Dukorana n'abakozi n'abafatanyabikorwa mu Rwanda hose kugira ngo tugere ku miryango aho ziba."
+          "body": "Gufashwa kwiyandikisha byafasha imiryango gusobanukirwa amahitamo."
         }
       }
     },
@@ -1221,7 +1228,7 @@
         "email": "Aderesi ya imeyili",
         "message": "Ubutumwa",
         "submit": "Ohereza ubutumwa",
-        "success": "Murakoze! Ubutumwa bwawe bwakiriwe. Tuzagusubiza vuba."
+        "success": "Ohereza ubutumwa muri porogaramu ya imeli yawe."
       },
       "office": {
         "title": "Ibiro",
@@ -1236,7 +1243,7 @@
         "intro": {
           "title": "Intangiriro",
           "p1": "Ingoboka (\"twe\", \"twebwe\") ikora urubuga rwa digitale rw'ubwishingizi buke mu Rwanda. Iyi Politiki y'ubuzima bwite isobanura uko dukusanya, dukoresha, tubika, kandi turinda amakuru yawe y'umuntu igihe ukoresha urubuga rwacu n'ibikoresho bya telefoni.",
-          "p2": "Ukoresheje Ingoboka, wemera imikorere isobanurwa muri iyi politiki. Turagutera inkunga gusoma neza kandi utwandikire niba ufite ibibazo."
+          "p2": "Koresha amakuru y’urugero gusa. Soma iri tangazo mbere yo gukomeza."
         },
         "data": {
           "title": "Amakuru dukusanya",
@@ -1245,21 +1252,21 @@
         },
         "law": {
           "title": "Shingiro ry'amategeko — Itegeko 058/2021",
-          "p1": "Dukoresha amakuru y'umuntu mu buryo buhuje n'itegeko ry'u Rwanda N° 058/2021 rishya ku kurinda amakuru y'umuntu n'ubuzima bwite. Harimo kubona uburenganzira bwawe aho bisabwa, gukoresha amakuru gusa ku ntego zisobanuwe, no kubaha uburenganzira bwawe nk'uwufite amakuru.",
-          "p2": "Amakuru ajyanye n'ubwishingizi ashobora gukorwaho kugira ngo hashyirwe mu bikorwa amasezerano n'abafatanyabikorwa b'ubwishingizi bemewe bemera ibicuruzwa dutanga ku rubuga."
+          "p1": "Itegeko ry’u Rwanda ku kurinda amakuru ryitaweho mu gutegura urubuga. Isuzuma mu mategeko riracyategerejwe.",
+          "p2": "Gusuzuma ubusabe bishobora gusaba ko buhabwa umwishingizi. Aho amakuru abikwa, abohereza ubutumwa, uko ahererekanwa n’igihe abikwa ntibiraremezwa."
         },
         "rights": {
           "title": "Uburenganzira bwawe",
           "p1": "Mu mategeko akurikizwa, ufite uburenganzira bwo kugera ku makuru yawe, kuyakosora cyangwa gukuraho, gukuramo uburenganzira, kwivanga ku bikorwa bimwe, no gusaba koherezwa amakuru aho bishoboka mu buryo bwa tekiniki.",
-          "p2": "Kugira ngo ukoreshe izi nshingano, twandikire kuri hello@ingoboka.rw. Tuzasubiza mu gihe cyagenwe n'amategeko."
+          "p2": "Koresha Ubufasha n’ibirego gusaba kureba amakuru, kuyakosora cyangwa kwisubiraho."
         },
         "security": {
           "title": "Umutekano",
-          "p1": "Dukoresha ubushobozi bwo gushyiraho ibanga, imigenzo yo kugera ku makuru, n'uburyo bwizewe bwo kurinda amakuru yawe. Nubwo nta sisitemu itagira ibyago, dukomeza gusuzuma imikorere yacu y'umutekano."
+          "p1": "Uburenganzira bwo kureba amakuru bushingira ku nshingano. Ntushyiremo indangamuntu, inyandiko z’imari cyangwa iz’ubuvuzi nyakuri."
         },
         "contact": {
           "title": "Twandikire",
-          "p1": "Ku bibazo bijyanye n'ubuzima bwite, twandikire kuri hello@ingoboka.rw cyangwa uandikire Ingoboka, Kigali, u Rwanda."
+          "p1": "Uzacunga urubuga n’ushinzwe kurinda amakuru ntibaremezwa."
         }
       }
     },
@@ -1272,7 +1279,7 @@
         },
         "services": {
           "title": "Serivisi zacu",
-          "p1": "Ingoboka itanga urubuga rwa digitale rwo gushakisha, kwiyandikisha, no gucunga serivisi z'ubwishingizi buke byemezwa n'abafatanyabikorwa b'ubwishingizi bemewe mu Rwanda.",
+          "p1": "Ingoboka ni urubuga rw’ikoranabuhanga ruteganywa. Igerageza ntiritanga ubwishingizi cyangwa indishyi nyakuri.",
           "p2": "Turi urubuga rwa tekinoloji — amasezerano y'ubwishingizi ari hagati yawe n'uwatanga ubwishingizi. Amasezerano y'ubwishingizi, ibishingiwe, ibitari mu bwishingizi, n'ibyemezo by'ibyifuzo bigengwa n'inyandiko z'ubwishingizi z'uwatanga ubwishingizi."
         },
         "accounts": {
@@ -1282,11 +1289,11 @@
         },
         "payments": {
           "title": "Kwishyura",
-          "p1": "Umusanzu wishyurwa binyuze mu nzira za Mobile Money zemewe. Kutishyura bishobora gutuma ubwishingizi buhagarara ukurikije amasezerano y'ubwishingizi bwawe. Amafaranga yose n'ibiciro byerekanwa mbere yo kwemeza kwiyandikisha."
+          "p1": "Kwishyura ni igerageza. Biteganyijwe ko ikiguzi kizajya ku mwishingizi binyuze ku mutanga serivisi ubifitiye uruhushya."
         },
         "claims": {
           "title": "Ibyifuzo",
-          "p1": "Ibyifuzo byoherejwe binyuze muri Ingoboka byoherezwa ku watanga ubwishingizi ukwiye kugira ngo bisuzumwe. Tugufasha gukurikirana imiterere ariko ntitufata ibyemezo by'ubwishingizi cyangwa by'ibyifuzo."
+          "p1": "Umwishingizi ni we wasuzuma ubusabe. Kwemeza no kwishyura indishyi ni intambwe zitandukanye. Koresha Ubufasha n’ibirego ku bibazo by’urubuga."
         },
         "liability": {
           "title": "Imipaka y'inshingano",
@@ -1298,5 +1305,62 @@
         }
       }
     }
+  },
+  "safety": {
+    "banner": "Igerageza • Ubwishingizi n’ibiciro ni ingero. Nta bwishingizi cyangwa ubwishyu nyakuri. Koresha amakuru y’urugero gusa.",
+    "policy": "AMASEZERANO Y’IGERAGEZA — NTA BWISHINGIZI NYAKURI",
+    "payment": "Igerageza ryo kwishyura — Nta mafaranga avanwa kuri konti yawe ya Mobile Money.",
+    "approved": "Ubusabe bwemejwe bwikora ku bw’igerageza gusa.",
+    "pending": "Tegereza icyemezo. Banza urebe uko ubwishyu buhagaze mbere yo kongera kwishyura.",
+    "failed": "Kwishyura ntibyakunze. Reba uko bihagaze cyangwa usabe ubufasha.",
+    "review": "Ubusabe bwoherejwe gusuzumwa. Ubwishingizi ntiburatangira.",
+    "unknown": "Bizemezwa n’umwishingizi",
+    "terms": "Nasomye kandi nemeye amasezerano n’ibitishyurwa.",
+    "share": "Nemeye ko amakuru akenewe kuri ubu busabe ahabwa umwishingizi.",
+    "demo": "Ndasobanukiwe ko iri ari igerageza ridatanga ubwishingizi cyangwa ubwishyu nyakuri.",
+    "privacy": "Nasomye itangazo ryo kurinda amakuru.",
+    "help": "Ubufasha n’ibirego",
+    "upload": "Koresha dosiye z’urugero gusa. Ntushyiremo indangamuntu, inyandiko z’ubuvuzi, amafoto cyangwa amakuru y’imari nyakuri.",
+    "advice": "Ibyifuzo bishingira ku bisubizo byawe. Umwishingizi yemeza abemerewe n’ibyishingirwa. Ushobora kureba ubundi bwishingizi.",
+    "summary": "Ubwishingizi busaba kwemerwa, ubwishyu bwemejwe no gutangira gukurikizwa. Baza umwishingizi abemerewe, igihe bumara, kubwongera, kutishyura, kubusesa n’ibimenyetso. Saba indishyi mu gice cyabugenewe. Ushobora kujuririra icyemezo.",
+    "included": "Ibyishingirwa",
+    "excluded": "Ibitishingirwa",
+    "waiting": "Iminsi yo gutegereza",
+    "check": "Reba uko bihagaze",
+    "ussd": "Bona kode ikoreshwa rimwe mu igerageza rya USSD",
+    "settlement": "Ubusabe bwemejwe. Kwishyurwa ntikuremezwa.",
+    "sample": "Ongeraho raporo y’impanuka y’urugero",
+    "complaintNote": "Aha ni ibibazo by’urubuga gusa. Kujuririra icyemezo cy’umwishingizi bikorerwa mu busabe bw’indishyi. Ntushyiremo amakuru bwite cyangwa ay’ubuvuzi.",
+    "reference": "Nomero y’amasezerano, ubusabe cyangwa ubwishyu (si ngombwa)",
+    "description": "Sobanura ikibazo",
+    "response": "Igisubizo cyangwa gusaba kongera gusuzuma",
+    "save": "Ohereza",
+    "category": "Ubwoko",
+    "assigned": "Ni wowe ugishinzwe",
+    "staff": "Nusubiza iki kirego uraba ubaye ugishinzwe.",
+    "empty": "Nta birego kuri iyi paji.",
+    "ENROLLMENT": "Kwiyandikisha",
+    "POLICY": "Amasezerano",
+    "PAYMENT": "Ikibazo cy’ubwishyu",
+    "DUPLICATE": "Kwishyura kabiri",
+    "CLAIM_DELAY": "Gutinda kw’indishyi",
+    "DECISION": "Kutemera icyemezo",
+    "AGENT": "Imyitwarire y’uhagarariye umwishingizi",
+    "PRIVACY": "Amakuru bwite",
+    "TECHNICAL": "Ikibazo cy’ikoranabuhanga",
+    "OTHER": "Ikindi",
+    "OPEN": "Cyakiriwe",
+    "IN_REVIEW": "Kirasuzumwa",
+    "AWAITING_CUSTOMER": "Hategerejwe umukiriya",
+    "ESCALATED": "Kongera gusuzuma",
+    "RESOLVED": "Cyakemutse",
+    "CLOSED": "Cyafunzwe",
+    "signIn": "Injira",
+    "back": "Subira inyuma",
+    "next": "Komeza",
+    "loading": "Tegereza…",
+    "error": "Ntibyakunze. Reba amakuru wongere ugerageze.",
+    "simulateFailure": "Gerageza ubwishyu butakunze",
+    "price": "Ikiguzi cy’urugero guhera kuri"
   }
 }
